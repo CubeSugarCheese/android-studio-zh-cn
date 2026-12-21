@@ -66,7 +66,7 @@ def launch(env,mode,plugin_zip,lang='zh-CN'):
     if mode=='templates':
         required += ['SDK true','NPW JBLabel 空白界面（Compose）','NPW JLabel 包名',
                      'NPW JTextField My Application','NPW JTextField com.example.myapplication','此应用可在约',
-                     'API_DIALOG maxSet=false title=Android 平台 / API 版本分布','最后更新：']
+                     'API_DIALOG maxSet=false title=Android 平台 / API 版本分布','最后更新：','SIGNIN_DIALOG shown=true']
         if text.count('DIALOG ') < 8:
             raise RuntimeError(f'Incomplete wizard navigation. See {log}')
         last = (profile/'log/idea.log').read_text().rsplit('Loaded custom plugins:',1)[-1]
@@ -76,6 +76,8 @@ def launch(env,mode,plugin_zip,lang='zh-CN'):
             raise RuntimeError('ChooseApiLevelDialog patch not applied. Check the Studio version.')
         if 'Localized Android API distribution chart' not in last:
             raise RuntimeError('DistributionChartComponent patch not applied. Check the Studio version.')
+        if 'Localized startup sign-in dialog' not in last:
+            raise RuntimeError('StartupSignInDialog patch not applied. Check the Studio version.')
     if mode=='welcome':
         required += ['HOMETEXT CreateNewProject 新建项目','HOMETEXT OpenProject 打开','SCREEN customize',
                      'SCREEN plugins','SCREEN learn','defaultsUnchanged=true']

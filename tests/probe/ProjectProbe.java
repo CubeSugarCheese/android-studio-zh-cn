@@ -92,5 +92,27 @@ class ProjectProbe {
             }
             dialog.close(0);
         });
+        var signIn=new com.google.gct.login2.ui.StartupSignInDialog[1];
+        SwingUtilities.invokeLater(()->{
+            try{
+                var d=new com.google.gct.login2.ui.StartupSignInDialog();
+                signIn[0]=d;
+                d.show();
+            }catch(Throwable e){e.printStackTrace();}
+        });
+        Thread.sleep(1500);
+        SwingUtilities.invokeAndWait(()->{
+            var d=signIn[0];
+            if(d==null)throw new AssertionError("no signin dialog");
+            var win=d.getWindow();
+            if(win!=null){
+                try{
+                    var img=new Robot().createScreenCapture(win.getBounds());
+                    ImageIO.write(img,"png",new File(System.getProperty("probe.dir"),"signin-dialog.png"));
+                }catch(Exception ex){throw new RuntimeException(ex);}
+            }
+            System.out.println("SIGNIN_DIALOG shown="+(win!=null && win.isShowing()));
+            d.close(0);
+        });
     }
 }

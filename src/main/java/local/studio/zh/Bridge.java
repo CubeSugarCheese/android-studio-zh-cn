@@ -29,6 +29,7 @@ public final class Bridge implements ApplicationInitializedListener {
                     if(id.equals("org.jetbrains.android")){
                         ProjectView.install(loader);
                         ApiLevelDialogFix.install(loader);
+                        SignInDialog.install(loader);
                     }
                 }
             }
