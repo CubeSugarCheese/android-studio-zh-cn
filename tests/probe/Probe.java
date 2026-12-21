@@ -29,6 +29,10 @@ public class Probe implements com.intellij.openapi.application.ApplicationStarte
    var fn = (java.util.function.Function<?,?>)getProvider.invoke(inProgress, null, null, null);
    var panel = (com.intellij.ui.EditorNotificationPanel)fn.apply(null);
    System.out.println("SYNCBANNER "+panel.getText());
+   System.out.println("BACKUPSYNC "+com.intellij.settingsSync.core.SettingsSyncBundle.INSTANCE.message("title.settings.sync"));
+   var aiPlugin = com.intellij.ide.plugins.PluginManagerCore.getPlugin(com.intellij.openapi.extensions.PluginId.getId("com.google.tools.ij.aiplugin"));
+   System.out.println("AIV2 "+DynamicBundle.getResourceBundle(aiPlugin.getPluginClassLoader(),"messages.V2Bundle").getString("sml.studiobot.v2.agentSelection.selectAgent"));
+   System.out.println("STUDIOLABS "+new com.android.tools.studio.labs.StudioLabsSettingsConfigurable().getDisplayName());
    if(Boolean.getBoolean("probe.ui"))UiTest.check();
    System.out.println("PROBE DONE");
   } catch(Throwable t){t.printStackTrace();}finally{System.out.flush();System.err.flush();System.exit(0);}

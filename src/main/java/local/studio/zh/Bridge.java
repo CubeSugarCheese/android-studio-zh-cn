@@ -19,6 +19,7 @@ public final class Bridge implements ApplicationInitializedListener {
             var self = PluginManagerCore.getPlugin(PluginId.getId("local.androidstudio.lang.zhCN"));
             if (self == null) return Unit.INSTANCE;
             Wizard.install();
+            SettingsUi.installApplication();
             Path resources = self.getPluginPath().resolve("android-ui.jar");
             Set<ClassLoader> seen = new HashSet<>();
             for (String id : List.of("org.jetbrains.android","com.android.tools.design","androidx.compose.plugins.idea","com.android.tools.ndk","com.google.tools.ij.aiplugin","com.google.gct.directaccess")) {

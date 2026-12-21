@@ -113,7 +113,71 @@ final class EditorUi {
             "com.android.tools.idea.streaming.core.EmptyStatePanel",
             "7cfd3414e7db3f07c72abfff1d52c8e2cdbef78a658ac1161a3f6ccf4459f411"
         );
-        if (count == 12) {
+        count += patchLdc(
+            loader,
+            "com.android.tools.idea.flags.ExperimentalSettingsConfigurable",
+            "5b09106c31aa7e1fa80a9e2893ffbe90a0a261f0b4d574d3df3889981997df18",
+            Map.of(
+                "Experimental", "实验性功能",
+                "Android (Experimental)", "Android（实验性）",
+                "<html><b>Note:</b> These settings are for features that are considered <b>experimental</b>.</html>",
+                "<html><b>注意：</b>以下设置对应仍处于<b>实验性</b>阶段的功能。</html>",
+                "Restart", "重启",
+                "Shutdown", "关闭",
+                "Android Studio must be restarted for changes to take effect.", "必须重启 Android Studio 才能使更改生效。",
+                "Restart Required", "需要重启",
+                "Cancel", "取消"
+            ),
+            8
+        );
+        count += patchLdc(
+            loader,
+            "com.android.tools.idea.gradle.project.GradleExperimentalSettingsConfigurable",
+            "f2dba50740eb0e756856869f78dc4489561d05d5b6b3f7a0ba8d564dabc74148",
+            Map.of(
+                "Enable support for multi-variant Javadocs and Sources", "启用多变体 Javadoc 和源码支持",
+                "Configure all Gradle tasks during Gradle Sync (this can make Gradle Sync slower)", "在 Gradle 同步期间配置所有 Gradle 任务（可能会导致 Gradle 同步变慢）",
+                "Enable parallel Gradle Sync", "启用并行 Gradle 同步",
+                "Optimize build for target device API level only", "仅针对目标设备 API 级别优化构建",
+                "Derive runtime classpaths for libraries from application modules", "从应用模块推导库的运行时类路径",
+                "Show Android Gradle plugin version dropdown in the New Project Wizard", "在新建项目向导中显示 Android Gradle 插件版本下拉框"
+            ),
+            6
+        );
+        count += patchLdc(
+            loader,
+            "com.android.tools.idea.projectsystem.gradle.GradleTaskEmptyContributor",
+            "2cbc3312b9e05c8c509868b56080a82cf06250c7de8d5c39f7f1b224be3ec18b",
+            Map.of(
+                "\n      Only test tasks are configured during Gradle Sync. Configuring all tasks can impact Gradle Sync performance on large projects.\n    ",
+                "\n      Gradle 同步期间仅配置了测试任务。配置所有任务可能会影响大型项目的 Gradle 同步性能。\n    ",
+                "Show experimental settings...", "显示实验性设置…",
+                "<html><a href='change.experimental.settings'>Task list not built...<a></html>",
+                "<html><a href='change.experimental.settings'>任务列表尚未构建…</a></html>"
+            ),
+            3
+        );
+        count += patchLdc(
+            loader,
+            "com.android.tools.studio.labs.StudioLabsSettingsConfigurable",
+            "c568d41d38a26764ce900da444a483f89a9badda02214d0f85d31987d65ee10a",
+            Map.of(
+                "Studio Labs", "Studio 实验室",
+                "Opt in to Studio Labs to get early access to experimental features.", "加入 Studio 实验室以抢先体验实验性功能。"
+            ),
+            2
+        );
+        count += patchLdc(
+            loader,
+            "com.android.tools.studio.labs.StudioLabsFeaturePanelUi",
+            "289e16c870ea4714db7da9955d9b577ca12d9226da460bf2b62ea5e85b8266f2",
+            Map.of(
+                "Enable", "启用",
+                "Disable", "停用"
+            ),
+            2
+        );
+        if (count == 17) {
             Logger.getInstance(EditorUi.class).info("Localized editor sync banners and What's New tab");
         }
     }
