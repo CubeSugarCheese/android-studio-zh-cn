@@ -1,0 +1,28 @@
+package test;
+import java.util.*;
+import com.intellij.DynamicBundle;
+import com.intellij.l10n.LocalizationUtil;
+import com.android.tools.idea.devicemanagerv2.DeviceManagerBundle;
+import com.android.tools.idea.logcat.LogcatBundle;
+import org.jetbrains.android.util.AndroidBundle;
+public class Probe implements com.intellij.openapi.application.ApplicationStarter{
+ public boolean isHeadless(){return !Boolean.getBoolean("probe.ui");}
+ public int getRequiredModality(){return NOT_IN_EDT;}
+ public void main(List<String> args){
+  try {
+   var zip = java.nio.file.Path.of(System.getProperty("probe.zip"));
+   var descriptor = com.intellij.ide.plugins.PluginDescriptorLoader.loadDescriptorFromArtifact(zip, com.intellij.openapi.application.ApplicationInfo.getInstance().getBuild());
+   System.out.println("ZIP "+descriptor.getPluginId()+" "+descriptor.getName()+" "+com.intellij.ide.plugins.PluginInstaller.rootEntryName(zip));
+   System.out.println("JAVA LOCALE "+Locale.getDefault()+" Android classloader "+AndroidBundle.class.getClassLoader());
+   System.out.println("LOCALES "+LocalizationUtil.INSTANCE.getAllAvailableLocales()+" ACTIVE "+DynamicBundle.getLocale());
+   System.out.println("MENU "+DynamicBundle.getResourceBundle(DynamicBundle.class.getClassLoader(),"messages.ActionsBundle").getString("group.FileMenu.text"));
+   System.out.println("SIGN "+AndroidBundle.message("android.export.package.wizard.title"));
+   System.out.println("JVM "+AndroidBundle.message("android.warning.incompatible.gradle.jvm.dialog.description","X","Y","A","B"));
+   System.out.println("DEVICE "+DeviceManagerBundle.message("action.text"));
+   System.out.println("PAIR "+DeviceManagerBundle.message("glasses.pairing.unpair.confirmation.message","A","B"));
+   System.out.println("LOGCAT "+LogcatBundle.message("logcat.clear.log.action.text"));
+   if(Boolean.getBoolean("probe.ui"))UiTest.check();
+   System.out.println("PROBE DONE");
+  } catch(Throwable t){t.printStackTrace();}finally{System.out.flush();System.err.flush();System.exit(0);}
+ }
+}

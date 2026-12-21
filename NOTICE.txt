@@ -1,0 +1,15 @@
+Android Studio 简体中文语言包 262.6.0 | 非官方本地适配版
+针对 AI-262.10968.63.2622.17032966 筛选、补译和校正。附带加载 Android 专属资源的代码，源码见 META-INF/Bridge.java。
+基础中文资源来自 buffcow/AndroidStudioChineseLanguagePack (zh.262)，原始资源为 JetBrains Chinese (Simplified) Language Pack 262.9437.185。
+https://github.com/buffcow/AndroidStudioChineseLanguagePack/releases/tag/zh.262
+SHA-256 a8246f5b029f80fa0324a467b22a24f4115307f2999cf3ebce2d11dfba2f6ac1
+资源键及部分译文依据 Android Studio 随附的 Android 开源项目和 IntelliJ 平台资源。
+Copyright The Android Open Source Project. Copyright JetBrains s.r.o. and contributors.
+上游仓库附带的 Apache License 2.0 见 LICENSE-Apache-2.0.txt。保留各原作者的权利及许可。
+本地修改包含 Android 项目向导、签名、设备管理、调试、测试、Compose 预览、Gradle 等界面。
+262.2.0 新增安装向导的窗口文案适配，源码见 META-INF/Wizard.java，翻译见 studio-wizard.tsv。
+262.3.0 调整简体中文界面字体、安装向导翻页和 SDK 进度窗口。
+262.4.0 仅调整向导和 SDK 进度窗口中的大号文字，正文和按钮上限为 16，标题上限为 21。
+262.4.0 修复欢迎页文字和更多操作菜单，源码见 META-INF/Welcome.java。
+262.5.0 移除语言包对全局字体、安装向导、菜单和按钮字号的覆盖，仅按实际宽度适配欢迎页品牌标签。
+262.6.0 为 2026.2.2 的新建项目向导补译模板和设备分类。仅对已识别的 Compose 视图在内存中适配显示文本，源代码见 META-INF/ProjectView.java 与 TemplateText.java。

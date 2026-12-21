@@ -1,0 +1,12 @@
+/build/
+/dist/
+/dependencies/
+/result
+/result-*
+.idea/
+*.iml
+*.class
+__pycache__/
+.venv/
+*.log
+.DS_Store

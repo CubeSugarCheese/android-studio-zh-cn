@@ -1,0 +1,173 @@
+Android Studio Setup Wizard	Android Studio 安装向导
+Android Support Plugin Setup Wizard	Android Support 插件安装向导
+Android Studio Setup	Android Studio 安装
+Android SDK Setup Wizard	Android SDK 安装向导
+Android SDK Setup	Android SDK 设置
+SDK Setup	SDK 设置
+SDK Quickfix Installation	SDK 快速修复安装
+SDK Component Installer	SDK 组件安装程序
+SDK Component Installation Log	SDK 组件安装日志
+Android Studio First Run	首次运行 Android Studio
+Welcome	欢迎
+Welcome! This wizard will set up your development environment for Android Studio.	欢迎使用 Android Studio！本向导将帮你配置开发环境。
+Additionally, the wizard will help port existing Android apps into Android Studio	配置完成后，你可以将已有的 Android 应用导入 Android Studio，
+or create a new Android application project.	也可以新建 Android 应用项目。
+Welcome back! This setup wizard will validate your current Android SDK and	欢迎回来！本向导将检查当前的 Android SDK 和开发环境。
+development environment setup. You will have the option to download a new Android	你可以下载新的 Android SDK，
+SDK or use an existing installation. Once the setup wizard completes, you can	也可以使用已安装的版本。配置完成后，你可以
+import an existing Android app into Android Studio or start a new Android project.	将已有应用导入 Android Studio，或新建 Android 项目。
+Next	下一步
+Next >	下一步 >
+Previous	上一步
+< Previous	< 上一步
+Back	上一步
+Finish	完成
+Cancel	取消
+Close	关闭
+Retry	重试
+Skip	跳过
+Done	完成
+OK	确定
+Yes	是
+No	否
+Help	帮助
+Install Type	安装类型
+Choose the type of setup you want for Android Studio:	请选择 Android Studio 的安装类型：
+Standard	标准
+Android Studio will be installed with the most common settings and options.	使用最常用的设置和选项安装 Android Studio。
+Recommended for most users.	推荐大多数用户选择此项。
+Custom	自定义
+You can customize installation settings and components installed.	可自行调整安装设置并选择要安装的组件。
+Missing SDK	缺少 SDK
+No Android SDK found.	未找到 Android SDK。
+Before continuing, you must download the necessary components or select an existing SDK.	请先下载所需组件，或选择已有的 SDK，然后继续。
+SDK Components Setup	SDK 组件设置
+Check the components you want to update/install. Click Next to continue.	勾选要更新或安装的组件，然后点击“下一步”。
+Select Android SDK install directory	选择 Android SDK 安装目录
+Android SDK Location:	Android SDK 位置：
+SDK Location:	SDK 位置：
+SDK Path:	SDK 路径：
+Total download size:	下载总大小：
+Available disk space:	可用磁盘空间：
+Android Virtual Device	Android 虚拟设备
+Android SDK Platform	Android SDK 平台
+Android platform libraries for targeting platform:	适用于以下目标平台的 Android 平台库：
+SDK components for creating applications for different Android platforms	用于开发适配不同 Android 平台的应用的 SDK 组件
+The collection of Android platform APIs, tools and utilities that enables you to debug, profile, and compile your apps. The setup wizard will update your current Android SDK installation (if necessary) or install a new version.	Android SDK 包含调试、性能分析和编译应用所需的平台 API 和工具。向导将根据需要更新已有的 Android SDK，或安装新版本。
+A preconfigured and optimized Android Virtual Device for app testing on the emulator. (Recommended)	预先配置并优化的 Android 虚拟设备，可在模拟器上测试应用。（推荐）
+Performance (Android Emulator hypervisor driver)	性能加速（Android 模拟器虚拟机监控程序驱动）
+Enables a hardware-assisted virtualization engine (hypervisor) to speed up Android app emulation on your development computer. (Recommended)	启用硬件辅助虚拟化引擎，加快开发计算机上 Android 应用的模拟运行速度。（推荐）
+Target drive does not have enough free space.	目标磁盘可用空间不足。
+Target folder is neither empty nor does it point to an existing SDK installation.	目标文件夹不为空，也不包含已安装的 SDK。
+An existing Android SDK was detected. The setup wizard will only download missing or outdated SDK components.	检测到已安装的 Android SDK。向导只会下载缺少或需要更新的组件。
+Some required components are not available. You can continue, but some functionality may not work correctly until they are installed.	部分必需组件不可用。你可以继续，但在安装这些组件前，部分功能可能无法正常使用。
+Required Component Missing	缺少必需组件
+Error loading components	加载组件出错
+Verify Settings	确认设置
+If you want to review or change any of your installation settings, click Previous.	如需检查或更改安装设置，请点击“上一步”。
+Current Settings:	当前设置：
+Setup Type:	安装类型：
+SDK Folder:	SDK 目录：
+SDK Components to Download:	待下载的 SDK 组件：
+Total Download Size:	下载总大小：
+An error occurred while trying to compute required packages.	计算所需软件包时出错。
+Licenses	许可证
+License Agreement	许可协议
+Accept	接受
+Decline	拒绝
+Emulator Settings	模拟器设置
+We have detected that your system can run the Android emulator in an accelerated performance mode.	检测到你的系统支持以加速模式运行 Android 模拟器。
+Linux-based systems support virtual machine acceleration through the KVM (Kernel-based Virtual Machine) software package.	Linux 系统支持通过 KVM（基于内核的虚拟机）软件包加速虚拟机。
+Follow	请参阅
+Configure hardware acceleration for the Android Emulator	为 Android 模拟器配置硬件加速
+to enable KVM and achieve better performance.	，启用 KVM 以获得更好的性能。
+Downloading Components	正在下载组件
+Installing	正在安装
+Installing Android SDK	正在安装 Android SDK
+Installing Android Emulator hypervisor driver	正在安装 Android 模拟器虚拟机监控程序驱动
+Uninstalling Android Emulator hypervisor driver	正在卸载 Android 模拟器虚拟机监控程序驱动
+Click 'Next' to proceed	点击“下一步”继续
+This wizard will execute Android Emulator hypervisor driver stand-alone installer. This is an additional step required to install this package.	本向导将运行 Android 模拟器虚拟机监控程序驱动的独立安装程序。这是安装此软件包所需的额外步骤。
+This wizard will execute Android Emulator hypervisor driver stand-alone uninstaller. This is an additional step required to remove this package.	本向导将运行 Android 模拟器虚拟机监控程序驱动的独立卸载程序。这是移除此软件包所需的额外步骤。
+AEHD Installation	安装 AEHD
+Show Details	显示详情
+Hide Details	隐藏详情
+Background	转到后台
+Finding Available SDK Components	正在查找可用的 SDK 组件
+Finding Android SDK location	正在查找 Android SDK 位置
+Checking for updated SDK components	正在检查 SDK 组件更新
+Fetching packages to install	正在获取待安装的软件包
+Checking for existing Android Virtual Devices	正在检查已有的 Android 虚拟设备
+Creating Android virtual device	正在创建 Android 虚拟设备
+Android SDK is up to date.	Android SDK 已是最新版本。
+Nothing to do!	无需执行其他操作。
+Packages to install:	待安装的软件包：
+Packages to uninstall:	待卸载的软件包：
+Failed packages:	失败的软件包：
+Completing Requested Actions	正在完成请求的操作
+Please wait until the requested actions are completed.	请等待所请求的操作完成。
+Exit Setup Wizard	退出安装向导
+You are about to exit the Setup Wizard, which helps you configure necessary components for Android development.	即将退出安装向导。此向导用于配置 Android 开发所需的组件。
+Show the wizard on next startup (Recommended)	下次启动时显示安装向导（推荐）
+Unable to access Android SDK add-on list	无法访问 Android SDK 附加组件列表
+Setup Proxy	设置代理
+Download failed	下载失败
+Download complete	下载完成
+Loading local repository...	正在加载本地 SDK 仓库…
+Fetch remote repository...	正在获取远程 SDK 仓库信息…
+Computing updates...	正在检查可用更新…
+Processing remoteListener callback	正在处理远程仓库信息…
+Loading package information...	正在加载软件包信息…
+Loading SDK	正在加载 SDK
+Loading Remote SDK	正在加载远程 SDK
+Loading sources...	正在加载更新源…
+Starting download...	正在开始下载…
+Checking existing file...	正在检查已有文件…
+Unzipping...	正在解压…
+Loading...	正在加载…
+Please wait...	请稍候…
+Downloading	正在下载
+Downloading...	正在下载…
+Fetching Android SDK component information	正在获取 Android SDK 组件信息
+Finding Available SDK Components...	正在查找可用的 SDK 组件…
+Finding Android SDK location...	正在查找 Android SDK 位置…
+Still waiting for package manifests to be fetched remotely.	正在等待远程软件包清单…
+Preparing	正在准备
+Connecting...	正在连接…
+Name	项目名称
+Package name	包名
+Save location	保存位置
+Minimum SDK	最低 SDK 版本
+Minimum SDK version	最低 SDK 版本
+Minimum API level	最低 API 级别
+Language	编程语言
+Build configuration language	构建脚本语言
+Use legacy android.support libraries	使用旧版 android.support 库
+Activity Name	Activity 名称
+Layout Name	布局名称
+Launcher Activity	启动 Activity
+C++ Standard	C++ 标准
+C++ standard	C++ 标准
+Configure Your Project	配置项目
+Configure your project	配置项目
+Customize C++ Support	自定义 C++ 支持
+Help me choose	帮我选择
+Creates a new empty project	创建空白项目，不生成 Activity。
+Create a new empty activity with Jetpack Compose	使用 Jetpack Compose 创建空白界面。
+Create a Jetpack Compose activity with navigation UI	使用 Jetpack Compose 创建带导航功能的界面。
+Creates a new basic activity	使用 Views 创建基础界面。
+Creates a new empty activity	使用 Views 创建空白界面。
+Creates a new Responsive layout Activity that is resizeable	创建可适应不同窗口大小的响应式界面。
+Creates a starter app for using the Gemini API via Firebase	创建通过 Firebase 调用 Gemini API 的示例应用。
+Creates a base project rendering an image configured to use GameActivity	创建使用 GameActivity 渲染图像的基础游戏项目。
+Creates a new project with an Empty Activity configured to use JNI	创建带空白界面的项目，并配置 JNI 支持。
+Creates a new basic Display Glasses activity	为智能眼镜创建基础界面。
+Creates a new basic XR headset activity	为 XR 头显创建基础界面。
+Creates an empty app using Compose for Wear OS	使用 Compose 创建空白 Wear OS 应用。
+Creates an empty app using Compose for Wear OS, including a Tile and Complication	使用 Compose 创建包含磁贴和表盘复杂功能的 Wear OS 应用。
+Creates a basic Watch Face for Wear OS	为 Wear OS 创建基础表盘。
+Create a new empty activity with Compose for TV	使用 Compose 创建空白电视界面。
+Creates a new Android TV activity using Leanback Support library	使用 Leanback 支持库创建 Android TV 界面。
+Create a MediaBrowserService and adds the required metadata for Android Automotive	创建媒体浏览服务并添加 Android Automotive 所需的元数据。
+Create a service that sends notifications compatible with Android Auto	创建可发送 Android Auto 兼容通知的服务。
+Create a new Car App Library based application	使用车载应用库创建应用。

@@ -1,0 +1,5 @@
+<idea-plugin>
+<id>local.studio.test</id><name>Locale Probe</name><version>1.0</version><vendor>Local</vendor>
+<depends>com.intellij.modules.platform</depends><depends>org.jetbrains.android</depends>
+<extensions defaultExtensionNs="com.intellij"><appStarter id="checkZh" implementation="test.Probe"/></extensions>
+</idea-plugin>

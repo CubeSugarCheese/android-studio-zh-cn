@@ -1,0 +1,15 @@
+<idea-plugin>
+  <id>local.androidstudio.lang.zhCN</id>
+  <name>Android Studio 简体中文语言包</name>
+  <version>262.6.0</version>
+  <idea-version since-build="262" until-build="262.*"/>
+  <vendor>本地定制版</vendor>
+  <description>适用于 Android Studio AI-262 系列的非官方简体中文界面资源。启用后，在 Language and Region 中选择简体中文并重启。包含针对 2026.2.2 的 Android 开发工具译文。基础资源来自 buffcow 的 262 版中文语言包。</description>
+  <change-notes>为 Android Studio 2026.2.2 补译新建项目模板、设备分类和项目配置页面。</change-notes>
+  <category>IDE Localization</category>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <languageBundle locale="zh-CN" displayName="简体中文"/>
+    <applicationInitializedListener implementation="local.studio.zh.Bridge" order="first"/>
+  </extensions>
+</idea-plugin>
