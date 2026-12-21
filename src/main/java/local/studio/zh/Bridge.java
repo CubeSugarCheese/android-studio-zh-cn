@@ -30,6 +30,7 @@ public final class Bridge implements ApplicationInitializedListener {
                         ProjectView.install(loader);
                         ApiLevelDialogFix.install(loader);
                         SignInDialog.install(loader);
+                        EditorUi.install(loader);
                     }
                 }
             }

@@ -21,6 +21,14 @@ public class Probe implements com.intellij.openapi.application.ApplicationStarte
    System.out.println("DEVICE "+DeviceManagerBundle.message("action.text"));
    System.out.println("PAIR "+DeviceManagerBundle.message("glasses.pairing.unpair.confirmation.message","A","B"));
    System.out.println("LOGCAT "+LogcatBundle.message("logcat.clear.log.action.text"));
+   System.out.println("WHATSNEW "+new com.android.tools.idea.whatsnew.assistant.v2.ui.WhatsNewVirtualFileImpl().getPresentableName());
+   var typeClass = Class.forName("com.android.tools.idea.gradle.notification.ProjectSyncStatusNotificationProvider$NotificationPanel$Type");
+   var inProgress = Enum.valueOf((Class<Enum>)typeClass, "IN_PROGRESS");
+   var getProvider = typeClass.getDeclaredMethod("getProvider", com.intellij.openapi.project.Project.class, com.intellij.openapi.vfs.VirtualFile.class, Class.forName("com.android.tools.idea.gradle.project.sync.GradleSyncNeededReason"));
+   getProvider.setAccessible(true);
+   var fn = (java.util.function.Function<?,?>)getProvider.invoke(inProgress, null, null, null);
+   var panel = (com.intellij.ui.EditorNotificationPanel)fn.apply(null);
+   System.out.println("SYNCBANNER "+panel.getText());
    if(Boolean.getBoolean("probe.ui"))UiTest.check();
    System.out.println("PROBE DONE");
   } catch(Throwable t){t.printStackTrace();}finally{System.out.flush();System.err.flush();System.exit(0);}

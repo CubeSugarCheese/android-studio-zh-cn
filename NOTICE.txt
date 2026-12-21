@@ -1,4 +1,4 @@
-Android Studio 简体中文语言包 262.7.1 | 非官方本地适配版
+Android Studio 简体中文语言包 262.7.2 | 非官方本地适配版
 针对 AI-262.10968.63.2622.17032966 筛选、补译和校正。附带加载 Android 专属资源的代码，源码见 META-INF/Bridge.java。
 基础中文资源来自 buffcow/AndroidStudioChineseLanguagePack (zh.262)，原始资源为 JetBrains Chinese (Simplified) Language Pack 262.9437.185。
 https://github.com/buffcow/AndroidStudioChineseLanguagePack/releases/tag/zh.262
@@ -16,3 +16,4 @@ Copyright The Android Open Source Project. Copyright JetBrains s.r.o. and contri
 262.6.1 临时绕过 Wayland（WLToolkit）分数缩放下 ChooseApiLevelDialog 因 min_size > max_size 触发 xdg_toplevel error 2 崩溃的问题，源代码见 META-INF/ApiLevelDialogFix.java。
 262.7.0 补译「帮我选择」API 版本分布弹窗（图表表头、说明文案、更新时间及各 API 版本特性介绍），翻译见 studio-api-distribution.tsv。
 262.7.1 补译启动时的 Google 账号登录弹窗（StartupSignInDialog），源代码见 META-INF/SignInDialog.java。
+262.7.2 补译编辑器顶部的 Gradle 项目同步提示条及「新增功能（What's New）」标签页，源代码见 META-INF/EditorUi.java。

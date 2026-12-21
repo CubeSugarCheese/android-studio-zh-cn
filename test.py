@@ -62,7 +62,7 @@ def launch(env,mode,plugin_zip,lang='zh-CN'):
         proc = subprocess.run(cmd,cwd=studio/'bin',env=env,timeout=85,stdout=out,stderr=subprocess.STDOUT)
     text = log.read_text()
     required = ['ZIP local.androidstudio.lang.zhCN','PROBE DONE']
-    required += ['DEVICE 设备管理器','LOGCAT 清除 Logcat'] if lang=='zh-CN' else ['DEVICE Device Manager','LOGCAT Clear Logcat']
+    required += ['DEVICE 设备管理器','LOGCAT 清除 Logcat','WHATSNEW 新增功能','SYNCBANNER 正在同步 Gradle 项目…'] if lang=='zh-CN' else ['DEVICE Device Manager','LOGCAT Clear Logcat','WHATSNEW What\'s New','SYNCBANNER Gradle project sync in progress...']
     if mode=='templates':
         required += ['SDK true','NPW JBLabel 空白界面（Compose）','NPW JLabel 包名',
                      'NPW JTextField My Application','NPW JTextField com.example.myapplication','此应用可在约',
@@ -78,6 +78,8 @@ def launch(env,mode,plugin_zip,lang='zh-CN'):
             raise RuntimeError('DistributionChartComponent patch not applied. Check the Studio version.')
         if 'Localized startup sign-in dialog' not in last:
             raise RuntimeError('StartupSignInDialog patch not applied. Check the Studio version.')
+        if "Localized editor sync banners and What's New tab" not in last:
+            raise RuntimeError('EditorUi patch not applied. Check the Studio version.')
     if mode=='welcome':
         required += ['HOMETEXT CreateNewProject 新建项目','HOMETEXT OpenProject 打开','SCREEN customize',
                      'SCREEN plugins','SCREEN learn','defaultsUnchanged=true']
