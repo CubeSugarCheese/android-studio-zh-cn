@@ -447,6 +447,14 @@
     "popup.title.choose.target.file": "选择目标文件",
     "up.the.stack.trace": "沿堆栈跟踪向上移动"
   },
+  "messages/SmlBundle.properties": {
+    "sml.studiobot.advertiser.agent.learn.more": "了解详情",
+    "sml.studiobot.advertiser.agent.mode": "代理模式可用性",
+    "sml.studiobot.advertiser.agent.mode.description": "使用代理模式更高效地编辑和调试大规模代码更改，提升开发效率。",
+    "sml.studiobot.advertiser.agent.mode.open": "打开",
+    "sml.studiobot.advertiser.agent.mode.title": "现已支持代理模式",
+    "sml.studiobot.notification.group.agent": "代理模式通知"
+  },
   "messages/StreamingBundle.properties": {
     "cellular.dialog.label.data.status": "数据连接状态：",
     "cellular.dialog.label.meter.status": "按流量计费状态：",

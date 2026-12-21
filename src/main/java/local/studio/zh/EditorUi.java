@@ -94,7 +94,21 @@ final class EditorUi {
             Map.of("What's New in Android Studio", "Android Studio 新增功能"),
             1
         );
-        if (count == 9) {
+        count += patchLdc(
+            loader,
+            "com.android.build.output.LongDownloadsNotifier",
+            "9bea8b7f0f58f25687d86b327b226da84ef0302aa387c668a77ed1e35f23d697",
+            Map.of("Sync is taking a significant amount of time to download dependencies.", "同步下载依赖耗时较长。"),
+            1
+        );
+        count += patchLdc(
+            loader,
+            "com.android.build.output.LongDownloadsNotifier$notifyIfTimeElapsed$1$1",
+            "90fbe677dd5f991e1288bb499794cafc89975d98faa22e04fcad9c3271bcf6ce",
+            Map.of("Open Sync tool window for details", "打开“同步”工具窗口查看详情"),
+            1
+        );
+        if (count == 11) {
             Logger.getInstance(EditorUi.class).info("Localized editor sync banners and What's New tab");
         }
     }
