@@ -58,7 +58,7 @@
         let
           plugin = pkgs.stdenvNoCC.mkDerivation {
             pname = "android-studio-zh-cn";
-            version = "262.7.3";
+            version = "262.8.0";
 
             src = pkgs.lib.fileset.toSource {
               root = ./.;
