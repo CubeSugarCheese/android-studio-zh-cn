@@ -21,7 +21,7 @@ public final class Bridge implements ApplicationInitializedListener {
             Wizard.install();
             Path resources = self.getPluginPath().resolve("android-ui.jar");
             Set<ClassLoader> seen = new HashSet<>();
-            for (String id : List.of("org.jetbrains.android","com.android.tools.design","androidx.compose.plugins.idea","com.android.tools.ndk","com.google.tools.ij.aiplugin")) {
+            for (String id : List.of("org.jetbrains.android","com.android.tools.design","androidx.compose.plugins.idea","com.android.tools.ndk","com.google.tools.ij.aiplugin","com.google.gct.directaccess")) {
                 var plugin = PluginManagerCore.getPlugin(PluginId.getId(id));
                 if (plugin != null && plugin.getPluginClassLoader() instanceof UrlClassLoader loader
                         && loader != DynamicBundle.class.getClassLoader() && seen.add(loader)) {
@@ -31,6 +31,8 @@ public final class Bridge implements ApplicationInitializedListener {
                         ApiLevelDialogFix.install(loader);
                         SignInDialog.install(loader);
                         EditorUi.install(loader);
+                    } else if (id.equals("com.google.gct.directaccess")) {
+                        EditorUi.installDirectAccess(loader);
                     }
                 }
             }

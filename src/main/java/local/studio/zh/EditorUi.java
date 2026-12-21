@@ -108,8 +108,23 @@ final class EditorUi {
             Map.of("Open Sync tool window for details", "打开“同步”工具窗口查看详情"),
             1
         );
-        if (count == 11) {
+        count += patchEmptyStatePanel(
+            loader,
+            "com.android.tools.idea.streaming.core.EmptyStatePanel",
+            "7cfd3414e7db3f07c72abfff1d52c8e2cdbef78a658ac1161a3f6ccf4459f411"
+        );
+        if (count == 12) {
             Logger.getInstance(EditorUi.class).info("Localized editor sync banners and What's New tab");
+        }
+    }
+
+    static void installDirectAccess(UrlClassLoader loader) {
+        if (patchDirectAccessSelectProject(
+            loader,
+            "com.google.gct.directaccess.ui.actions.SelectProjectAction",
+            "126def28b197f32cfca23b7ea4ae2a01365090aecceb81bf3899112be0d12973"
+        ) == 1) {
+            Logger.getInstance(EditorUi.class).info("Localized Device Streaming actions");
         }
     }
 
@@ -206,6 +221,124 @@ final class EditorUi {
                 }
             }, 0);
             if (hits[0] != 2 || hits[1] != 1) {
+                return 0;
+            }
+            loader.consumeClassData(className, writer.toByteArray());
+            return 1;
+        } catch (Exception | LinkageError e) {
+            Logger.getInstance(EditorUi.class).warn("Skipping localization for " + className, e);
+            return 0;
+        }
+    }
+
+    private static int patchEmptyStatePanel(UrlClassLoader loader, String className, String expectedSha) {
+        try {
+            byte[] original = readVerified(loader, className, expectedSha);
+            if (original == null) {
+                return 0;
+            }
+            Map<String, String> concats = Map.of(
+                "To launch a&nbsp;virtual device, click \u0001 and select the device from the list, or use the&nbsp;<font color = \u0001><a href='DeviceManager'>Device&nbsp;Manager</a></font>.",
+                "要启动虚拟设备，请点击 \u0001 并从列表中选择设备，或使用 <font color = \u0001><a href='DeviceManager'>设备管理器</a></font>。",
+                "To launch a&nbsp;virtual device, click \u0001 and select a virtual device, or select the&nbsp;<b>Launch in the&nbsp;Running&nbsp;Devices tool window</b> option in&nbsp;the&nbsp;<font color = \u0001><a href='EmulatorSettings'>Emulator&nbsp;settings</a></font> and use the&nbsp;<font color = \u0001><a href='DeviceManager'>Device&nbsp;Manager</a></font>.",
+                "要启动虚拟设备，请点击 \u0001 并选择虚拟设备，或在 <font color = \u0001><a href='EmulatorSettings'>模拟器设置</a></font> 中勾选<b>在“正在运行的设备”工具窗口中启动</b>，然后使用 <font color = \u0001><a href='DeviceManager'>设备管理器</a></font>。",
+                "To mirror a&nbsp;physical device, connect it via USB cable or over WiFi, click \u0001 and select the&nbsp;device from the&nbsp;list. You may also select the&nbsp;<b>Activate mirroring when a&nbsp;new physical device is connected</b> option in&nbsp;the&nbsp;<font color = \u0001><a href='DeviceMirroringSettings'>Device&nbsp;Mirroring&nbsp;settings</a></font>.",
+                "要镜像实体设备，请通过 USB 数据线或 Wi-Fi 连接设备，点击 \u0001 并从列表中选择设备。也可以在 <font color = \u0001><a href='DeviceMirroringSettings'>设备镜像设置</a></font> 中勾选<b>连接新的实体设备时启用镜像</b>。"
+            );
+            String plainMirror = "To mirror a&nbsp;physical device, connect it via USB cable or over WiFi.";
+            ClassReader reader = new ClassReader(original);
+            ClassWriter writer = new ClassWriter(reader, 0);
+            int[] hits = new int[2];
+            reader.accept(new ClassVisitor(Opcodes.ASM9, writer) {
+                @Override
+                public MethodVisitor visitMethod(int access, String name, String desc, String sig, String[] exceptions) {
+                    MethodVisitor out = super.visitMethod(access, name, desc, sig, exceptions);
+                    return new MethodVisitor(Opcodes.ASM9, out) {
+                        @Override
+                        public void visitLdcInsn(Object value) {
+                            if (plainMirror.equals(value)) {
+                                value = "要镜像实体设备，请通过 USB 数据线或 Wi-Fi 连接设备。";
+                                hits[0]++;
+                            }
+                            super.visitLdcInsn(value);
+                        }
+
+                        @Override
+                        public void visitInvokeDynamicInsn(String indyName, String descriptor, Handle bsm, Object... bsmArgs) {
+                            if ("makeConcatWithConstants".equals(indyName) && bsmArgs.length > 0 && bsmArgs[0] instanceof String recipe) {
+                                String translated = concats.get(recipe);
+                                if (translated != null) {
+                                    Object[] updated = bsmArgs.clone();
+                                    updated[0] = translated;
+                                    hits[1]++;
+                                    super.visitInvokeDynamicInsn(indyName, descriptor, bsm, updated);
+                                    return;
+                                }
+                            }
+                            super.visitInvokeDynamicInsn(indyName, descriptor, bsm, bsmArgs);
+                        }
+                    };
+                }
+            }, 0);
+            if (hits[0] != 1 || hits[1] != 3) {
+                return 0;
+            }
+            loader.consumeClassData(className, writer.toByteArray());
+            return 1;
+        } catch (Exception | LinkageError e) {
+            Logger.getInstance(EditorUi.class).warn("Skipping localization for " + className, e);
+            return 0;
+        }
+    }
+
+    private static int patchDirectAccessSelectProject(UrlClassLoader loader, String className, String expectedSha) {
+        try {
+            byte[] original = readVerified(loader, className, expectedSha);
+            if (original == null) {
+                return 0;
+            }
+            Map<String, String> labels = Map.of(
+                "Configure Device Streaming Project", "配置设备串流项目",
+                "Device Streaming is no longer compatible with this version of Android Studio.", "设备串流不再兼容当前版本的 Android Studio。",
+                "Firebase Device Streaming is no longer compatible with this version of Android Studio.", "Firebase 设备串流不再兼容当前版本的 Android Studio。",
+                "Unsupported version: update required", "版本不受支持：需要更新"
+            );
+            ClassReader reader = new ClassReader(original);
+            ClassWriter writer = new ClassWriter(reader, 0);
+            int[] hits = new int[2];
+            reader.accept(new ClassVisitor(Opcodes.ASM9, writer) {
+                @Override
+                public MethodVisitor visitMethod(int access, String name, String desc, String sig, String[] exceptions) {
+                    MethodVisitor out = super.visitMethod(access, name, desc, sig, exceptions);
+                    return new MethodVisitor(Opcodes.ASM9, out) {
+                        @Override
+                        public void visitLdcInsn(Object value) {
+                            if (value instanceof String s) {
+                                String translated = labels.get(s);
+                                if (translated != null) {
+                                    value = translated;
+                                    hits[0]++;
+                                }
+                            }
+                            super.visitLdcInsn(value);
+                        }
+
+                        @Override
+                        public void visitInvokeDynamicInsn(String indyName, String descriptor, Handle bsm, Object... bsmArgs) {
+                            if ("makeConcatWithConstants".equals(indyName) && bsmArgs.length > 0
+                                    && "Open the Device Streaming dialog to select \u0001 project and devices".equals(bsmArgs[0])) {
+                                Object[] updated = bsmArgs.clone();
+                                updated[0] = "打开设备串流对话框以选择 \u0001 项目和设备";
+                                hits[1]++;
+                                super.visitInvokeDynamicInsn(indyName, descriptor, bsm, updated);
+                                return;
+                            }
+                            super.visitInvokeDynamicInsn(indyName, descriptor, bsm, bsmArgs);
+                        }
+                    };
+                }
+            }, 0);
+            if (hits[0] != 4 || hits[1] != 1) {
                 return 0;
             }
             loader.consumeClassData(className, writer.toByteArray());

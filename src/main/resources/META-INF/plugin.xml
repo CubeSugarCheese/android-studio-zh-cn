@@ -1,15 +1,18 @@
 <idea-plugin>
   <id>local.androidstudio.lang.zhCN</id>
   <name>Android Studio 简体中文语言包</name>
-  <version>262.8.0</version>
+  <version>262.8.1</version>
   <idea-version since-build="262" until-build="262.*"/>
   <vendor>本地定制版</vendor>
   <description>适用于 Android Studio AI-262 系列的非官方简体中文界面资源。启用后，在 Language and Region 中选择简体中文并重启。包含针对 2026.2.2 的 Android 开发工具译文。基础资源来自 buffcow 的 262 版中文语言包。</description>
-  <change-notes>为 Android Studio 2026.2.2 补译新建项目向导、API 版本分布、启动登录弹窗、Gradle 同步提示条、「新增功能」标签页以及 Gemini / 代理模式 / 变更审查 / MCP / 下一步编辑预测 / 模型提供商等全部主要设置与菜单界面，并修复 Wayland 分数缩放下 API 版本分布弹窗的崩溃问题。</change-notes>
+  <change-notes>为 Android Studio 2026.2.2 补译全部 Android 工具窗口标题（正在运行的设备、设备管理器等）、正在运行的设备空状态提示与设备串流配置提示，修复 Wayland 分数缩放下 API 版本分布弹窗崩溃。</change-notes>
   <category>IDE Localization</category>
   <depends>com.intellij.modules.platform</depends>
   <extensions defaultExtensionNs="com.intellij">
     <languageBundle locale="zh-CN" displayName="简体中文"/>
     <applicationInitializedListener implementation="local.studio.zh.Bridge" order="first"/>
   </extensions>
+  <projectListeners>
+    <listener class="local.studio.zh.ToolWindowTitles" topic="com.intellij.openapi.wm.ex.ToolWindowManagerListener"/>
+  </projectListeners>
 </idea-plugin>

@@ -1,4 +1,4 @@
-Android Studio 简体中文语言包 262.8.0 | 非官方本地适配版
+Android Studio 简体中文语言包 262.8.1 | 非官方本地适配版
 针对 AI-262.10968.63.2622.17032966 筛选、补译和校正。附带加载 Android 专属资源的代码，源码见 META-INF/Bridge.java。
 基础中文资源来自 buffcow/AndroidStudioChineseLanguagePack (zh.262)，原始资源为 JetBrains Chinese (Simplified) Language Pack 262.9437.185。
 https://github.com/buffcow/AndroidStudioChineseLanguagePack/releases/tag/zh.262
@@ -19,3 +19,4 @@ Copyright The Android Open Source Project. Copyright JetBrains s.r.o. and contri
 262.7.2 补译编辑器顶部的 Gradle 项目同步提示条及「新增功能（What's New）」标签页，源代码见 META-INF/EditorUi.java。
 262.7.3 补译代理模式可用性通知（SmlBundle）及依赖下载耗时较长气泡提示（LongDownloadsNotifier）。
 262.8.0 全量巡检并补译 Android/Design Tools 遗漏设置与工具窗口，以及 Gemini / 代理模式 / 变更审查 / MCP / 下一步编辑预测 / 本地与远程模型设置等 349 条高频界面文案。
+262.8.1 补译全部 Android 工具窗口标题（正在运行的设备、设备管理器等，见 META-INF/ToolWindowTitles.java）、正在运行的设备空状态提示与设备串流配置按钮提示。

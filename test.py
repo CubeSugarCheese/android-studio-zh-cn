@@ -80,6 +80,8 @@ def launch(env,mode,plugin_zip,lang='zh-CN'):
             raise RuntimeError('StartupSignInDialog patch not applied. Check the Studio version.')
         if "Localized editor sync banners and What's New tab" not in last:
             raise RuntimeError('EditorUi patch not applied. Check the Studio version.')
+        if 'Localized Device Streaming actions' not in last:
+            raise RuntimeError('DirectAccess patch not applied. Check the Studio version.')
     if mode=='welcome':
         required += ['HOMETEXT CreateNewProject 新建项目','HOMETEXT OpenProject 打开','SCREEN customize',
                      'SCREEN plugins','SCREEN learn','defaultsUnchanged=true']
