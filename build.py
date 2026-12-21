@@ -118,6 +118,7 @@ def build():
     entries['META-INF/LICENSE-Apache-2.0.txt'] = Path('LICENSE').read_bytes()
     entries['META-INF/NOTICE.txt'] = Path('NOTICE.txt').read_bytes()
     entries['studio-wizard.tsv'] = Path('translations/wizard.tsv').read_bytes()
+    entries['studio-api-distribution.tsv'] = Path('translations/api-distribution.tsv').read_bytes()
     helper = 'local/studio/zh/TemplateText.class'
     side = {helper:entries[helper]}
     for name, values in bundles.items():

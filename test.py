@@ -66,7 +66,7 @@ def launch(env,mode,plugin_zip,lang='zh-CN'):
     if mode=='templates':
         required += ['SDK true','NPW JBLabel 空白界面（Compose）','NPW JLabel 包名',
                      'NPW JTextField My Application','NPW JTextField com.example.myapplication','此应用可在约',
-                     'API_DIALOG maxSet=false']
+                     'API_DIALOG maxSet=false title=Android 平台 / API 版本分布','最后更新：']
         if text.count('DIALOG ') < 8:
             raise RuntimeError(f'Incomplete wizard navigation. See {log}')
         last = (profile/'log/idea.log').read_text().rsplit('Loaded custom plugins:',1)[-1]
@@ -74,6 +74,8 @@ def launch(env,mode,plugin_zip,lang='zh-CN'):
             raise RuntimeError('Compose view not recognized. Check the Studio version.')
         if 'Patched ChooseApiLevelDialog maximum size for Wayland' not in last:
             raise RuntimeError('ChooseApiLevelDialog patch not applied. Check the Studio version.')
+        if 'Localized Android API distribution chart' not in last:
+            raise RuntimeError('DistributionChartComponent patch not applied. Check the Studio version.')
     if mode=='welcome':
         required += ['HOMETEXT CreateNewProject 新建项目','HOMETEXT OpenProject 打开','SCREEN customize',
                      'SCREEN plugins','SCREEN learn','defaultsUnchanged=true']
@@ -97,9 +99,6 @@ def gui(env,plugin_zip):
     binary = shutil.which('Xvfb')
     if not binary:
         raise SystemExit('Install Xvfb (or enter `nix develop`) to run --gui.')
-    if env.get('STUDIO_LD_LIBRARY_PATH'):
-        existing = env.get('LD_LIBRARY_PATH','')
-        env['LD_LIBRARY_PATH'] = env['STUDIO_LD_LIBRARY_PATH'] + (os.pathsep + existing if existing else '')
     server = subprocess.Popen([binary,'-displayfd','1','-screen','0','2880x1800x24','-nolisten','tcp','-noreset'],
                               stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
     try:
@@ -123,6 +122,9 @@ if __name__=='__main__':
     plugin_zip = args.zip.resolve()
     prepare(plugin_zip)
     environment = dict(os.environ)
+    if environment.get('STUDIO_LD_LIBRARY_PATH'):
+        existing = environment.get('LD_LIBRARY_PATH','')
+        environment['LD_LIBRARY_PATH'] = environment['STUDIO_LD_LIBRARY_PATH'] + (os.pathsep + existing if existing else '')
     for locale in ('zh-CN','en'):
         launch(environment,'headless',plugin_zip,locale)
     if args.gui:

@@ -152,6 +152,7 @@ Configure Your Project	配置项目
 Configure your project	配置项目
 Customize C++ Support	自定义 C++ 支持
 Help me choose	帮我选择
+Android Platform/API Version Distribution	Android 平台 / API 版本分布
 Creates a new empty project	创建空白项目，不生成 Activity。
 Create a new empty activity with Jetpack Compose	使用 Jetpack Compose 创建空白界面。
 Create a Jetpack Compose activity with navigation UI	使用 Jetpack Compose 创建带导航功能的界面。

@@ -1,0 +1,413 @@
+User Interface	用户界面
+Notifications	通知
+Graphics	图形
+Media	媒体
+Storage	存储
+Wireless & Connectivity	无线与连接
+Battery - Project Volta	电池（Project Volta）
+Android in the Workplace and in Education	工作与教育场景
+Printing Framework	打印框架
+System	系统
+Testing & Accessibility	测试与无障碍
+IME	输入法（IME）
+Manifest Declarations	清单声明
+API Change	API 变更
+Security	安全
+Multimedia	多媒体
+User Input	用户输入
+Android for Work	Android 企业版（Android for Work）
+Performance	性能
+Battery Life	电池续航
+Accessiblity	无障碍
+Accessibility	无障碍
+VR	虚拟现实（VR）
+Wear	穿戴设备（Wear）
+Security & Privacy	安全与隐私
+Security and privacy	安全与隐私
+Security and Privacy	安全与隐私
+Runtime & Tools	运行时与工具
+Camera and media	相机与媒体
+Camera and Media	相机与媒体
+New features	新功能
+Behavior changes	行为变更
+Large screen support (12L)	大屏设备支持（12L）
+Connectivity	连接性
+Developer productivity and tools	开发效率与工具
+Large screens and form factors	大屏与多形态设备
+Performance and battery	性能与电池
+Privacy	隐私
+User experience and system UI	用户体验与系统界面
+User Experience and System UI	用户体验与系统界面
+Core Functionality	核心功能
+Internationalization	国际化
+Device Form Factors	设备形态
+Health and Fitness	健康与健身
+Material design support	支持 Material Design
+Concurrent documents and activities in the recents screen	“最近任务”界面支持并发文档与 Activity
+WebView updates	WebView 更新
+Screen capturing and sharing	屏幕录制与共享
+Lock screen notifications	锁屏通知
+Notifications metadata	通知元数据
+Support for OpenGL ES 3.1	支持 OpenGL ES 3.1
+Android Extension Pack	Android 扩展包（AEP）
+Camera API for advanced camera capabilities	支持高级相机功能的 Camera2 API
+Audio playback	音频播放
+Media playback control	媒体播放控制
+Media browsing	媒体浏览
+Directory selection	目录选择
+Multiple network connections	多网络连接
+Bluetooth Low Energy	低功耗蓝牙（BLE）
+NFC enhancements	NFC 增强
+Scheduling jobs	任务调度（JobScheduler）
+Developer tools for battery usage	电池用量开发者工具
+Managed provisioning	托管配置
+Device owner	设备所有者
+Screen pinning	屏幕固定
+Render PDF as bitmap	将 PDF 渲染为位图
+App usage statistics	应用使用情况统计
+Testing and accessibility improvements	测试与无障碍功能改进
+Easier switching between input languages	更便捷的输入语言切换
+Declarable required features	可声明必需的硬件/软件特性
+User permissions	用户权限
+Multiple SIM Card Support	多 SIM 卡支持
+Carrier Provisioning	运营商配置
+Deprecated HTTP Classes	弃用旧版 HTTP 类
+Fingerprint Authentication	指纹身份验证
+Confirm Credential	凭据确认
+App Linking	应用链接（App Links）
+Adoptable Storage Devices	可合并存储设备
+4K Display Mode	4K 显示模式
+Support for MIDI	支持 MIDI
+Create digital audio capture and playback objects	创建数字音频采集与播放对象
+APIs to associate audio and input devices	关联音频与输入设备的 API
+List of all audio devices	获取所有音频设备列表
+Updated video processing APIs	视频处理 API 更新
+Flashlight API	手电筒 API
+Reprocessing Camera2 API	Camera2 重处理 API
+Updated ImageWriter objects and Image Reader class	ImageWriter 与 ImageReader 类更新
+Voice Interactions	语音交互
+Assist API	助理 API（Assist API）
+Bluetooth Stylus Support	支持蓝牙触控笔
+Themeable ColorStateLists	支持主题化的 ColorStateList
+Hotspot 2.0	Hotspot 2.0
+Improved Bluetooth Low Energy Scanning	改进的低功耗蓝牙扫描
+Controls for Corporate-Owned, Single-Use devices	企业专用单用途设备（COSU）管控
+Silent install and uninstall of apps by Device Owner	设备所有者静默安装与卸载应用
+Silent enterprise certificate access	企业证书静默访问
+Auto-acceptance of system updates	自动接受系统更新
+Delegated certificate installation	委派证书安装
+Data usage tracking	流量使用统计
+Runtime permission management	运行时权限管理
+Work status notification	工作状态通知
+Multi-window Support	多窗口支持
+Quick Settings Tile API	快捷设置图块 API
+Custom Pointer API	自定义指针 API
+Profile-guided JIT/AOT Compilation	基于配置文件的 JIT/AOT 编译
+Quick Path to App Install	快速应用安装路径
+Sustained Performance API	持续性能模式 API
+Frame Metrics API	帧指标 API（Frame Metrics）
+Doze on the Go	移动中低电耗模式（Doze）
+Project Svelte: Background Optimizations	Project Svelte：后台优化
+SurfaceView	SurfaceView 改进
+Data Saver	流量节省程序
+Number Blocking	号码拦截
+Call Screening	来电筛选
+Vulkan API	Vulkan API
+Direct Boot	直接启动（Direct Boot）
+Multi-locale Support, More Languages	多区域设置与更多语言支持
+ICU4J APIs in Android	Android 中的 ICU4J API
+APK Signature Scheme v2	APK 签名方案 v2
+Scoped Directory Access	作用域目录访问
+Keyboard Shortcuts Helper	键盘快捷键助手
+Virtual Files	虚拟文件
+Work profile security challenge	工作资料安全验证
+Turn off work	一键关闭工作资料
+Always on VPN	始终开启的 VPN
+Customized provisioning	自定义设备配置
+Vision Settings on the Welcome screen	欢迎界面视觉辅助设置
+Key Attestation	密钥认证
+Network Security Config	网络安全配置
+Default Trusted Certificate Authority	默认受信任证书颁发机构（CA）
+Platform support and optimizations for VR Mode	VR 模式平台支持与优化
+Print service enhancements	打印服务增强
+Enhanced Live Wallpaper Metadata	增强动态壁纸元数据
+Storage Manager Intent	存储管理器 Intent
+Demo User Hint	演示用户提示
+Improved VR Thread Scheduling	改进 VR 线程调度
+App Shortcuts	应用快捷方式（App Shortcuts）
+Round Icon Resources	圆形图标资源
+Image Keyboard Support	支持图片键盘输入
+New Professional Emoji	新增职业类表情符号
+APIs for Carriers and Calling Apps	运营商与通话应用 API
+New Screen Densities for Wear Devices	Wear 设备新增屏幕密度支持
+Custom data store	自定义数据存储
+JobScheduler improvements	JobScheduler 改进
+Cached data	缓存数据管理
+Picture-in-Picture mode	画中画（PiP）模式
+Improved Notifications	通知功能改进
+Improved notifications	通知功能改进
+Autofill framework	自动填充框架
+Downloadable fonts	可下载字体
+Multi-display support	多显示屏支持
+Adaptive icons	自适应图标
+VolumeShaper	音量包络（VolumeShaper）
+Audio focus enhancements	音频焦点增强
+Media metrics	媒体指标
+MediaPlayer and MediaRecorder improvements	MediaPlayer 与 MediaRecorder 改进
+Improved media file access	媒体文件访问改进
+Wi-Fi Aware	Wi-Fi 感知（Wi-Fi Aware）
+Bluetooth updates	蓝牙功能更新
+Companion device pairing	配套设备配对
+New permissions	新增权限
+New account access and discovery APIs	新增账号访问与发现 API
+Platform optimizations	平台性能优化
+Updated Java language support	Java 语言支持更新
+Updated ICU4J Android Framework APIs	Android 框架 ICU4J API 更新
+Android Go	Android Go 优化
+Neural Networks API	神经网络 API（NNAPI）
+Programmatic Safe Browsing actions	可编程安全浏览操作
+Shared memory API	共享内存 API
+EditText update	EditText 更新
+WallpaperColors API	WallpaperColors 壁纸取色 API
+Video thumbnail extractor	视频缩略图提取器
+Fingerprint updates	指纹功能更新
+Cryptography updates	加密功能更新
+Indoor positioning with Wi-Fi RTT	基于 Wi-Fi RTT 的室内定位
+Multi-camera support	多摄像头支持
+Display cutout support	刘海屏/挖孔屏适配支持
+Improved text support	文本渲染与处理改进
+ImageDecoder and new animation classes	ImageDecoder 与新动画类
+HDR VP9 video	HDR VP9 视频
+HEIF image compression	HEIF 图像压缩
+Improved media APIs	媒体 API 改进
+Android Protected Confirmation	Android 受保护确认
+Biometric authentication dialogs	生物识别认证对话框
+Hardware security module	硬件安全模块（StrongBox）
+Secure key import	安全密钥导入
+Client-side encryption backups	客户端加密备份
+Navigation semantics	无障碍导航语义
+Convenience actions	快捷辅助操作
+Magnifier	放大镜组件
+Foldables support	折叠屏支持
+5G support	5G 网络支持
+Gesture navigation	手势导航
+ART optimizations	ART 运行时优化
+Neural Networks API 1.2	神经网络 API（NNAPI）1.2
+Thermal API	温控 API（Thermal API）
+Smart Reply in notifications	通知智能回复
+Dark theme	深色主题
+Settings panels	设置面板（Settings Panels）
+Sharing shortcuts	分享快捷方式
+Dynamic depth for photos	照片动态景深
+Audio playback capture	音频播放捕获
+New codecs	新增音视频编解码器
+Native MIDI API	原生 MIDI API
+Vulkan everywhere	全面支持 Vulkan
+Directional microphones	定向麦克风支持
+New location permissions	新增位置权限控制
+Storage encryption	存储加密
+TLS 1.3 by default	默认启用 TLS 1.3
+Platform hardening	平台安全加固
+Improved biometrics	生物识别改进
+Chat Bubbles	聊天气泡（Bubbles）
+Conversation improvements	对话通知改进
+Wireless debugging	无线调试
+Neural Networks API 1.3	神经网络 API（NNAPI）1.3
+Frame rate API	帧率控制 API
+Exposure Notifications	暴露通知框架
+Conscrypt SSL engine by default	默认使用 Conscrypt SSL 引擎
+Non-SDK interface restrictions	非 SDK 接口限制
+URI access permissions requirements	URI 访问权限要求
+Scoped storage enforcement	强制执行分区存储
+One-time permissions	一次性权限
+Permissions auto-reset	权限自动重置
+Background location access	后台位置访问限制
+Package visibility	软件包可见性限制
+Foreground services	前台服务限制
+Secure sharing of large datasets	大型数据集安全共享
+Material You	Material You 动态配色
+Redesigned widgets	重新设计的微件（Widget）
+Game Mode	游戏模式
+Rich content insertion	富内容插入统一 API
+AppSearch API	AppSearch 本地搜索 API
+Compatible media transcoding	兼容媒体转码
+Performance Classes	设备性能等级
+Stretch overscroll	拉伸越界滚动效果
+App splash screens	统一应用启动画面（Splash Screen）
+Restricted App Standby Bucket	受限应用待机分桶
+Improved refresh rate switching	刷新率切换改进
+Passpoint updates	Passpoint（Hotspot 2.0）更新
+App hibernation	应用休眠
+Nearby device permissions	附近设备权限
+Approximate location	大致位置权限
+Bluetooth permissions	细化蓝牙权限
+Permission group lookup	权限组查询
+Clipboard access notifications	剪贴板访问提醒
+Permission package visibility	权限与软件包可见性
+System UI optimizations	系统界面优化
+App taskbar	应用任务栏
+Drag and drop an app into split-screen mode	拖放应用进入分屏模式
+fast app-switching	快速应用切换
+Visual and stability improvements to compatibility mode	兼容模式视觉与稳定性改进
+Activity embedding with Jetpack WindowManager	使用 Jetpack WindowManager 实现 Activity 嵌入
+Tablet and large screen support	平板与大屏设备支持
+Programmable shaders	可编程着色器（AGSL）
+Color vector fonts	彩色矢量字体（COLRv1）
+Predictive back gesture	预测性返回手势
+Bluetooth LE Audio	蓝牙低功耗音频（LE Audio）
+Splash screen efficiency improvements	启动画面性能优化
+OpenJDK 11 updates	OpenJDK 11 核心库更新
+Battery Resource Utilization	电池资源使用优化
+Media controls derived from PlaybackState	基于 PlaybackState 的媒体控制
+Permission required for advertising ID	访问广告 ID 需声明权限
+Updated non-SDK restrictions	更新非 SDK 接口限制
+Safer exporting of context-registered receivers	更安全的动态注册广播接收器导出控制
+Enhanced photo picker privacy	增强照片选择器隐私保护
+New runtime permission for nearby Wi-Fi devices	新增附近 Wi-Fi 设备运行时权限
+Exact alarms permission	精确闹钟权限控制
+Developer downgradable permissions	开发者可主动撤回已授予权限
+APK Signature Scheme v3.1	APK 签名方案 v3.1
+Better error reporting in Keystore and KeyMint	Keystore 与 KeyMint 错误报告改进
+Ultra HDR for images	Ultra HDR 图像格式支持
+Zoom, Focus, Postview, and more in camera extensions	相机扩展支持缩放、对焦、后览等特性
+Lossless USB audio	无损 USB 音频
+Health Connect	Health Connect 健康数据平台
+Add custom actions	支持添加自定义分享操作
+Custom meshes with vertex and fragment shaders	支持顶点与片元着色器的自定义网格
+Foreground service types are required	必须声明前台服务类型
+Enforcement of BLUETOOTH_CONNECT permission	强制校验 BLUETOOTH_CONNECT 权限
+JobScheduler reinforces callback and network behavior	JobScheduler 强化回调与网络行为约束
+Apps can kill only their own background processes	应用仅可终止自身的后台进程
+Schedule exact alarms are denied by default	默认拒绝调度精确闹钟权限
+Data safety information is more visible	数据安全信息展示更醒目
+Minimum installable target API level	强制最低可安装目标 API 级别
+Credential Manager	凭据管理器（Credential Manager）
+Improvements for app stores	应用商店安装与更新能力改进
+Detect when users take device screenshots	检测用户截屏事件
+Secure full-screen Intent notifications	安全限制全屏 Intent 通知
+Restrictions to implicit and pending intents	隐式 Intent 与 PendingIntent 限制
+Safer dynamic code loading	更安全的动态代码加载
+restrictions on starting activities from the background	后台启动 Activity 限制
+User consent required for each MediaProjection	每次媒体投影均需用户授权确认
+Low Light Boost	弱光增强（Low Light Boost）
+In-app Camera Controls	应用内相机控制
+HDR headroom control	HDR 余量控制
+Loudness control	响度控制
+Virtual MIDI 2.0 Devices	虚拟 MIDI 2.0 设备
+More efficient AV1 software decoding	更高效的 AV1 软件解码
+Satellite support	卫星通信支持
+Smoother NFC experiences	更流畅的 NFC 体验
+Wallet role	钱包角色（Wallet Role）
+OpenJDK 17 updates	OpenJDK 17 核心库更新
+PDF improvements	PDF 渲染与编辑改进
+Automatic language switching refinements	自动语言切换优化
+Improved OpenType Variable Font API	OpenType 可变字体 API 改进
+Granular line break controls	精细化换行控制
+App archiving	应用归档
+Modernizing Android's GPU access	现代化 Android GPU 访问接口
+Improvements for Canvas	Canvas 绘制功能改进
+Improved large screen multitasking	大屏多任务处理改进
+Cover screen support	折叠屏外屏支持
+ApplicationStartInfo API	ApplicationStartInfo 启动信息 API
+Detailed app size information	更详细的应用体积信息
+App-managed profiling	应用自主性能分析
+SQLite database improvements	SQLite 数据库改进
+Android Dynamic Performance Framework updates	Android 动态性能框架（ADPF）更新
+Screen recording detection	屏幕录制检测
+Expanded IntentFilter capabilities	扩展 IntentFilter 匹配能力
+Private space	私密空间（Private Space）
+Query most-recent user selection for Selected Photos Access	查询所选照片访问的最近一次选择
+Privacy Sandbox on Android	Android 隐私沙盒
+Partial screen sharing	单应用局部屏幕共享
+Integrate Credential Manager with autofill	凭据管理器与自动填充集成
+Integrate single tap sign-up and sign-in with biometric prompts	一键注册/登录与生物识别提示集成
+Key management for end-to-end encryption	端到端加密密钥管理
+Permission checks on content URIs	Content URI 权限校验
+Richer widget previews with Generated Previews API	通过 Generated Previews API 提供更丰富的微件预览
+Picture-in-picture improvements	画中画模式改进
+Improved Do Not Disturb rules	勿扰模式规则改进
+Set VibrationEffect for notification channels	支持为通知渠道设置振动效果（VibrationEffect）
+Media projection status bar chip and auto stop	媒体投影状态栏指示条与自动停止
+Progress-centric notifications	以进度为核心的通知样式
+Richer haptics APIs	更丰富的触觉反馈 API
+Predictive back updates and default migration/opt-out requirement (targeting 16+)	预测性返回更新与默认迁移/退出要求（目标版本 16+）
+Automatic themed app icons	自动主题化应用图标
+Edge to edge opt-out removed (targeting 16+)	移除边到边显示退出选项（目标版本 16+）
+Deprecating disruptive accessibility announcements	弃用干扰性无障碍播报
+Content handling for live wallpapers	动态壁纸内容处理
+Improved security against Intent redirection attacks	增强防范 Intent 重定向攻击的安全性
+Key sharing API for Android Keystore	Android Keystore 密钥共享 API
+Privacy Sandbox on Android updates	Android 隐私沙盒更新
+MediaStore version lockdown (targeting 16+)	MediaStore 版本锁定（目标版本 16+）
+Safer Intent resolution mechanism (targeting 16+)	更安全的 Intent 解析机制（目标版本 16+）
+GPU syscall filtering (targeting 16+)	GPU 系统调用过滤（目标版本 16+）
+UltraHDR image enhancements (HEIC)	Ultra HDR 图像增强（HEIC）
+Precise color temperature and tint adjustments	精确色温与色调调节
+Hybrid auto-exposure modes	混合自动曝光模式
+Motion photo capture Intent actions	动态照片拍摄 Intent 操作
+Camera night mode scene detection (EXTENSION_NIGHT_MODE_INDICATOR)	相机夜景模式场景检测（EXTENSION_NIGHT_MODE_INDICATOR）
+Photo picker improvements (embeddable, cloud search)	照片选择器改进（支持嵌入式与云端搜索）
+ART internal changes and performance updates	ART 内部变更与性能更新
+JobScheduler quota optimizations and new abandoned job reason (STOP_REASON_TIMEOUT_ABANDONED)	JobScheduler 配额优化与新增放弃任务原因（STOP_REASON_TIMEOUT_ABANDONED）
+16 KB page size compatibility mode	16 KB 页面大小兼容模式
+Ordered broadcast priority scope limited to same process	有序广播优先级作用域限制在同一进程内
+Fixed rate work scheduling optimization (targeting 16+)	固定频率任务调度优化（目标版本 16+）
+Generic ranging APIs (RangingManager)	通用测距 API（RangingManager）
+Ranging with enhanced security (Wi-Fi 6 802.11az)	增强安全测距（Wi-Fi 6 802.11az）
+Companion device manager device presence APIs	配套设备管理器设备存在检测 API
+Improved Bluetooth bond loss handling and new intents/APIs for targeting 16+	改进蓝牙配对丢失处理及目标版本 16+ 新 Intent/API
+Improved accessibility APIs	无障碍 API 改进
+Phone as microphone input for voice calls with LEA hearing aids	使用 LEA 助听器通话时支持手机作为麦克风输入
+Ambient volume controls for LEA hearing aids	LEA 助听器环境音量控制
+Custom graphical effects with AGSL (RuntimeColorFilter, RuntimeXfermode)	使用 AGSL 实现自定义图形效果（RuntimeColorFilter、RuntimeXfermode）
+Vertical text rendering support	支持竖排文本渲染
+Measurement system customization in regional preferences	区域偏好设置支持自定义度量衡系统
+Standardized picture and audio quality framework for TVs (MediaQuality package)	电视标准化画质与音质框架（MediaQuality）
+Virtual device owner overrides	虚拟设备所有者覆写
+Adaptive layouts (platform ignores screen orientation/aspect ratio restrictions for targeting 16+)	自适应布局（目标版本 16+ 平台将忽略屏幕方向与宽高比限制）
+Transition to granular health and fitness permissions (`android.permissions.health` for Health Connect) (targeting 16+)	迁移至细粒度健康与健身权限（Health Connect 的 android.permissions.health，目标版本 16+）
+Human Input	人机输入
+Intelligence	智能功能
+Dedicated Assistant volume stream (MODE_ASSISTANT_CONVERSATION)	专用助理音量通道（MODE_ASSISTANT_CONVERSATION）
+MetricStyle notification template	MetricStyle 指标通知模板
+Live Update semantic color API	实时更新（Live Update）语义配色 API
+Handoff for cross-device task continuity	跨设备任务接力（Handoff）
+New global keyboard navigation shortcuts	新增全局键盘导航快捷键
+Restoring default IME visibility after rotation	屏幕旋转后恢复默认输入法可见性
+User-agent reduction for WebView (targeting 17+)	WebView User-Agent 精简（目标版本 17+）
+Memory limit for RemoteViews in widgets (targeting 17+)	微件中 RemoteViews 的内存限制（目标版本 17+）
+Android Advanced Protection Mode (AAPM)	Android 高级保护模式（AAPM）
+Post-quantum cryptography (PQC) APK signing	后量子密码（PQC）APK 签名
+Android contacts picker	Android 联系人选择器
+Block cross-profile loopback traffic	阻止跨资料环回流量
+Per-app keystore key limits	按应用限制 Keystore 密钥数量
+Restrict implicit URI grants	限制隐式 URI 授权
+Restricted access to end-to-end encrypted messages	限制访问端到端加密消息
+Certificate Transparency (CT) enabled by default (targeting 17+)	默认启用证书透明度（CT）（目标版本 17+）
+Encrypted Client Hello (ECH) enabled by default (targeting 17+)	默认启用加密客户端问候（ECH）（目标版本 17+）
+Local network permission required (ACCESS_LOCAL_NETWORK) (targeting 17+)	访问局域网需声明权限（ACCESS_LOCAL_NETWORK）（目标版本 17+）
+OTP protection for standard SMS messages (targeting 17+)	标准短信验证码（OTP）保护（目标版本 17+）
+Hiding passwords from physical input devices (targeting 17+)	向实体输入设备隐藏密码输入（目标版本 17+）
+Safer Native Dynamic Code Loading (DCL) (targeting 17+)	更安全的原生动态代码加载（DCL）（目标版本 17+）
+Contacts Provider 2 (CP2) PII field restrictions and strict SQL checks (targeting 17+)	Contacts Provider 2（CP2）个人身份信息字段限制与严格 SQL 校验（目标版本 17+）
+New ProfilingManager system triggers	新增 ProfilingManager 系统触发器
+JobDebugInfo APIs for JobScheduler debugging	用于 JobScheduler 调试的 JobDebugInfo API
+Listener support for allow-while-idle alarms	低电耗模式闹钟监听器支持
+App memory limits and runtime enforcement	应用内存限制与运行时强制管控
+Optimized delivery of self-broadcasts	优化应用自身广播的分发性能
+usesCleartextTraffic deprecation plan	usesCleartextTraffic 弃用计划
+New NPU feature flag (android.hardware.npu) (targeting 17+)	新增 NPU 硬件特性标志（android.hardware.npu）（目标版本 17+）
+Memory restrictions for notification custom views (targeting 17+)	通知自定义视图内存限制（目标版本 17+）
+Unmodifiable static final fields (targeting 17+)	禁止修改 static final 字段（目标版本 17+）
+Lock-free implementation of MessageQueue (targeting 17+)	MessageQueue 无锁实现（目标版本 17+）
+Constrained satellite networks support	受限卫星网络支持
+UWB Downlink-TDoA ranging APIs	UWB 下行 TDoA 测距 API
+Autonomous re-pairing for Bluetooth bond losses	蓝牙配对丢失自动重新配对
+Consistent BluetoothSocket.read() behavior for RFCOMM (targeting 17+)	统一 RFCOMM 的 BluetoothSocket.read() 行为（目标版本 17+）
+New BYPASS_CONCURRENT_RECORD_AUDIO_RESTRICTION permission for concurrent audio capture	新增用于并发录音的 BYPASS_CONCURRENT_RECORD_AUDIO_RESTRICTION 权限
+Background audio hardening	后台音频安全加固
+WebGPU on Android	Android 平台支持 WebGPU
+Accessibility support for complex IME physical keyboard typing (targeting 17+)	复杂输入法实体键盘输入的无障碍支持（目标版本 17+）
+Touchpads deliver relative pointer events by default during pointer capture	指针捕获期间触控板默认发送相对指针事件
+Mandatory platform API changes ignoring orientation, resizability, and aspect ratio constraints on large screens (targeting 17+)	大屏设备上强制忽略屏幕方向、可调整大小及宽高比限制（目标版本 17+）
+Deprecation of setContentCaptureEnabled (targeting 17+)	弃用 setContentCaptureEnabled（目标版本 17+）

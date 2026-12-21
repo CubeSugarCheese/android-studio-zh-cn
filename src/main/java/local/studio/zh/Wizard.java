@@ -12,19 +12,35 @@ import com.intellij.openapi.diagnostic.Logger;
 
 final class Wizard {
     private static final Map<String,String> dict = new LinkedHashMap<>();
+    private static final Map<String,String> apiDict = new LinkedHashMap<>();
+    private static final Map<String,String> months = Map.ofEntries(
+        Map.entry("January","1"),Map.entry("February","2"),Map.entry("March","3"),
+        Map.entry("April","4"),Map.entry("May","5"),Map.entry("June","6"),
+        Map.entry("July","7"),Map.entry("August","8"),Map.entry("September","9"),
+        Map.entry("October","10"),Map.entry("November","11"),Map.entry("December","12"));
+    private static final java.util.regex.Pattern US_DATE = java.util.regex.Pattern.compile("^([A-Za-z]+)\\s+(\\d{1,2}),\\s*(\\d{4})$");
+    private static final java.util.regex.Pattern H3_BLOCK = java.util.regex.Pattern.compile("<h3>(.*?)</h3>(.*?)(?=<h3>|$)", java.util.regex.Pattern.DOTALL);
     private static final Set<String> titles = new HashSet<>();
     private static final Set<Window> active = Collections.newSetFromMap(new WeakHashMap<>());
     private static final String[] prefix = {"Total download size:", "Available disk space:", "SDK Path:", "SDK Location:", "Android SDK Location:", "Android platform libraries for targeting platform:", "Packages to install:", "Packages to uninstall:"};
+    private static void loadTsv(String resource, Map<String,String> target) throws IOException {
+        try (var stream=Wizard.class.getResourceAsStream(resource)) {
+            if (stream==null) return;
+            try (var lines=new BufferedReader(new InputStreamReader(stream,StandardCharsets.UTF_8))) {
+                for (String line; (line=lines.readLine())!=null; ) {
+                    int i=line.indexOf('\t');
+                    if (i>0) target.put(line.substring(0,i),line.substring(i+1));
+                }
+            }
+        }
+    }
     static void install() {
         if (GraphicsEnvironment.isHeadless()) return;
-        try (var stream=Wizard.class.getResourceAsStream("/studio-wizard.tsv");
-             var lines=new BufferedReader(new InputStreamReader(stream,StandardCharsets.UTF_8))) {
-            for (String line; (line=lines.readLine())!=null; ) {
-                int i=line.indexOf('\t');
-                if (i>0) dict.put(line.substring(0,i),line.substring(i+1));
-            }
+        try {
+            loadTsv("/studio-wizard.tsv", dict);
+            loadTsv("/studio-api-distribution.tsv", apiDict);
         } catch(IOException ex) { Logger.getInstance(Wizard.class).warn(ex); return; }
-        for(String t : new String[]{"Android Studio Setup Wizard","Android Support Plugin Setup Wizard","Android Studio Setup","SDK Setup","SDK Quickfix Installation","SDK Component Installer","Exit Setup Wizard","Android Studio First Run","AEHD Installation","SDK Component Installation Log","Finding Android SDK location","Finding Available SDK Components","SDK 组件安装程序","SDK 组件安装器","Android Studio 安装向导","Android Studio 设置向导","Android Studio 安装程序","Android SDK Setup Wizard","Android SDK Setup","Android SDK 安装向导"}) {
+        for(String t : new String[]{"Android Studio Setup Wizard","Android Support Plugin Setup Wizard","Android Studio Setup","SDK Setup","SDK Quickfix Installation","SDK Component Installer","Exit Setup Wizard","Android Studio First Run","AEHD Installation","SDK Component Installation Log","Finding Android SDK location","Finding Available SDK Components","SDK 组件安装程序","SDK 组件安装器","Android Studio 安装向导","Android Studio 设置向导","Android Studio 安装程序","Android SDK Setup Wizard","Android SDK Setup","Android SDK 安装向导","Android Platform/API Version Distribution"}) {
             titles.add(t); titles.add(dict.getOrDefault(t,t));
         }
         titles.add("新建项目"); titles.add("New Project");
@@ -143,8 +159,38 @@ final class Wizard {
         if(c instanceof JLabel || c instanceof AbstractButton)apply((JComponent)c);
         else if(c instanceof Container p)for(Component element:p.getComponents())render(element);
     }
+    private static String translateLastUpdated(String date) {
+        var m = US_DATE.matcher(date);
+        if (m.matches()) {
+            String month = months.get(m.group(1));
+            if (month != null) return "最后更新：" + m.group(3) + " 年 " + month + " 月 " + m.group(2) + " 日";
+        }
+        return "最后更新：" + date;
+    }
+    private static String translateApiHtml(String html) {
+        String inner = html.substring(6, html.length() - 7);
+        var matcher = H3_BLOCK.matcher(inner);
+        var out = new StringBuilder("<html>");
+        int pos = 0;
+        while (matcher.find()) {
+            if (matcher.start() > pos) out.append(inner, pos, matcher.start());
+            String heading = matcher.group(1).strip();
+            out.append("<h3>").append(apiDict.getOrDefault(heading, matcher.group(1))).append("</h3>");
+            String body = matcher.group(2);
+            String[] parts = body.split("<br>", -1);
+            for (int i = 0; i < parts.length; i++) {
+                if (i > 0) out.append("<br>");
+                String item = parts[i].strip();
+                out.append(item.isEmpty() ? parts[i] : apiDict.getOrDefault(item, parts[i]));
+            }
+            pos = matcher.end();
+        }
+        if (pos == 0) return html;
+        if (pos < inner.length()) out.append(inner, pos, inner.length());
+        return out.append("</html>").toString();
+    }
     private static String translate(String raw) {
-        if (raw==null || raw.isBlank() || raw.length()>4000) return raw;
+        if (raw==null || raw.isBlank() || raw.length()>8000) return raw;
         if (raw.charAt(0)>=0x4e00 && raw.charAt(0)<=0x9fff) return raw;
         String key=raw.strip().replaceAll("\\s+"," ");
         String caption=TemplateText.label(key);
@@ -153,6 +199,12 @@ final class Wizard {
             String percent=key.substring(key.indexOf("<b>")+3,key.indexOf("</b>"));
             if(percent.matches("[0-9., ]+%"))return "<html>此应用可在约 <b>"+percent+"</b> 的设备上运行。</html>";
         }
+        if(key.startsWith("<html>The minimum SDK version determines the lowest level of Android"))
+            return "<html>最低 SDK 版本决定了你的应用可运行的最低 Android 版本。<br><br>通常你会希望覆盖尽可能多的用户，理想情况下支持所有设备（最低 SDK 设为 1）。但这会带来一些缺点，例如缺少新特性，而且使用过旧设备的用户已经极少。<br><br>选择最低 SDK 版本时，应在目标用户覆盖率与应用所需功能之间做好权衡。<br><br><b>点击左侧各个 Android 版本 / API 级别以查看更多信息。</b></html>";
+        if(key.startsWith("<html><h3>") && key.endsWith("</html>"))
+            return translateApiHtml(key);
+        if(key.startsWith("Last updated:"))
+            return translateLastUpdated(key.substring("Last updated:".length()).strip());
         String v=dict.get(key);
         if (v!=null) return v;
         if(key.endsWith("…") || key.endsWith("...")) {

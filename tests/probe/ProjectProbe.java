@@ -65,10 +65,31 @@ class ProjectProbe {
             Thread.sleep(670);
             picture("category-"+names[i]);
         }
+        var holder=new com.android.tools.idea.ui.ChooseApiLevelDialog[1];
+        SwingUtilities.invokeLater(()->{
+            try{
+                var dialog=new com.android.tools.idea.ui.ChooseApiLevelDialog(null,24);
+                holder[0]=dialog;
+                dialog.show();
+            }catch(Throwable e){e.printStackTrace();}
+        });
+        Thread.sleep(1200);
         SwingUtilities.invokeAndWait(()->{
-            var dialog=new com.android.tools.idea.ui.ChooseApiLevelDialog(null,24);
+            var dialog=holder[0];
+            if(dialog==null)throw new AssertionError("no api dialog");
             var win=dialog.getWindow();
-            System.out.println("API_DIALOG maxSet="+(win!=null && win.isMaximumSizeSet())+" min="+(win==null?null:win.getMinimumSize()));
+            String title=win instanceof Dialog d?d.getTitle():"";
+            System.out.println("API_DIALOG maxSet="+(win!=null && win.isMaximumSizeSet())+" title="+title);
+            if(win!=null){
+                inspect(win);
+                try{
+                    var img=new BufferedImage(win.getWidth(),win.getHeight(),BufferedImage.TYPE_INT_RGB);
+                    var g=img.createGraphics();
+                    win.printAll(g);
+                    g.dispose();
+                    ImageIO.write(img,"png",new File(System.getProperty("probe.dir"),"api-dialog.png"));
+                }catch(Exception ex){throw new RuntimeException(ex);}
+            }
             dialog.close(0);
         });
     }
