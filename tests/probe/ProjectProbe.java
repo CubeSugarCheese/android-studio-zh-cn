@@ -65,5 +65,11 @@ class ProjectProbe {
             Thread.sleep(670);
             picture("category-"+names[i]);
         }
+        SwingUtilities.invokeAndWait(()->{
+            var dialog=new com.android.tools.idea.ui.ChooseApiLevelDialog(null,24);
+            var win=dialog.getWindow();
+            System.out.println("API_DIALOG maxSet="+(win!=null && win.isMaximumSizeSet())+" min="+(win==null?null:win.getMinimumSize()));
+            dialog.close(0);
+        });
     }
 }

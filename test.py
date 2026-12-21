@@ -65,12 +65,15 @@ def launch(env,mode,plugin_zip,lang='zh-CN'):
     required += ['DEVICE 设备管理器','LOGCAT 清除 Logcat'] if lang=='zh-CN' else ['DEVICE Device Manager','LOGCAT Clear Logcat']
     if mode=='templates':
         required += ['SDK true','NPW JBLabel 空白界面（Compose）','NPW JLabel 包名',
-                     'NPW JTextField My Application','NPW JTextField com.example.myapplication','此应用可在约']
+                     'NPW JTextField My Application','NPW JTextField com.example.myapplication','此应用可在约',
+                     'API_DIALOG maxSet=false']
         if text.count('DIALOG ') < 8:
             raise RuntimeError(f'Incomplete wizard navigation. See {log}')
         last = (profile/'log/idea.log').read_text().rsplit('Loaded custom plugins:',1)[-1]
         if 'Localized Android project chooser' not in last:
             raise RuntimeError('Compose view not recognized. Check the Studio version.')
+        if 'Patched ChooseApiLevelDialog maximum size for Wayland' not in last:
+            raise RuntimeError('ChooseApiLevelDialog patch not applied. Check the Studio version.')
     if mode=='welcome':
         required += ['HOMETEXT CreateNewProject 新建项目','HOMETEXT OpenProject 打开','SCREEN customize',
                      'SCREEN plugins','SCREEN learn','defaultsUnchanged=true']

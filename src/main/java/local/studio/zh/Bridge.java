@@ -26,7 +26,10 @@ public final class Bridge implements ApplicationInitializedListener {
                 if (plugin != null && plugin.getPluginClassLoader() instanceof UrlClassLoader loader
                         && loader != DynamicBundle.class.getClassLoader() && seen.add(loader)) {
                     loader.addFiles(List.of(resources));
-                    if(id.equals("org.jetbrains.android"))ProjectView.install(loader);
+                    if(id.equals("org.jetbrains.android")){
+                        ProjectView.install(loader);
+                        ApiLevelDialogFix.install(loader);
+                    }
                 }
             }
         } catch (RuntimeException | LinkageError problem) {
