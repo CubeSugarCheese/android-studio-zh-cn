@@ -177,17 +177,40 @@ final class EditorUi {
             ),
             2
         );
-        if (count == 17) {
+        count += patchLdc(
+            loader,
+            "com.android.tools.studio.labs.StudioLabsSettingsConfigurable$Companion",
+            "2a974d5d34a9cc762f8f20f5bb431486d491250a1f661405fc8f7b612f90e736",
+            Map.of(
+                "Use the vision and reasoning capabilities of AI to convert natural language instructions into automated tests.\n\nAn IDE restart is required for this change to take effect.",
+                "利用 AI 的视觉与推理能力，将自然语言指令转换为自动化测试。\n\n此更改需要重启 IDE 才能生效。",
+                "(Test only) Prompt Library", "（仅测试）提示词库",
+                "Allows to store frequently used prompts for quick access. Optionally share prompts with other people working on a same project.",
+                "允许保存常用提示词以便快速访问，并可选择与同一项目的协作者共享提示词。",
+                "Prompt Library settings", "提示词库设置"
+            ),
+            4
+        );
+        if (count == 18) {
             Logger.getInstance(EditorUi.class).info("Localized editor sync banners and What's New tab");
         }
     }
 
     static void installDirectAccess(UrlClassLoader loader) {
-        if (patchDirectAccessSelectProject(
+        int count = 0;
+        count += patchDirectAccessSelectProject(
             loader,
             "com.google.gct.directaccess.ui.actions.SelectProjectAction",
             "126def28b197f32cfca23b7ea4ae2a01365090aecceb81bf3899112be0d12973"
-        ) == 1) {
+        );
+        count += patchLdc(
+            loader,
+            "com.google.gct.directaccess.provisioner.DirectAccessDeviceProvisionerPlugin$createDeviceTemplateAction$1",
+            "0ef09115dd1862423061d70a6500e234dac7261fdab7ea4f33cf185e75526338",
+            Map.of("Select Remote Devices", "选择远程设备"),
+            1
+        );
+        if (count == 2) {
             Logger.getInstance(EditorUi.class).info("Localized Device Streaming actions");
         }
     }

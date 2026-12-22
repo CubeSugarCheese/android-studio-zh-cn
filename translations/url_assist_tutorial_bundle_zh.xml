@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<tutorialBundle
+    contentRoot="https://developer.android.com/training/app-links/index.html"
+    format="1"
+    icon="app-links.png"
+    id="DeveloperServices.UrlAssistant"
+    logo="app-links.png"
+    name="应用链接助手"
+    resourceRoot="/url_assistant">
+  <welcome>
+    <![CDATA[应用链接助手可帮助你在应用中实现 Android 应用链接，并集成多项实用的链接相关功能。<a href="https://developer.android.com/training/app-links/index.html">]]>
+  </welcome>
+  <feature
+      icon="add_url_support.png"
+      name="URL 支持"
+      resourceRoot="/url_support"
+      serviceId="url_assistant.url_support">
+    <description>
+      Android 应用链接可让用户在点击应用支持的 URL 时直接启动你的应用，还可以使应用内容可被搜索。&lt;a href="https://developer.android.com/training/app-links/index.html"&gt;了解更多&lt;/a&gt;
+    </description>
+    <tutorial
+        key="add-url-intent-filter-in-url-assist-android"
+        label="应用链接助手"
+        icon="app_links_tutorial.png"
+        remoteLink="https://developer.android.com/training/app-links/index.html#intent-handler"
+        remoteLinkLabel="">
+      <description>
+        <![CDATA[Android 应用链接可让用户在点击应用支持的 URL 时直接启动你的应用，还可以使应用内容可被搜索。<br><br>
+        应用链接助手将在下方逐步引导你实现 Android 应用链接。]]>
+      </description>
+      <step label="添加 URL Intent 过滤器">
+        <stepElement>
+          <section>
+            <![CDATA[使用 URL 映射编辑器轻松地为你的 Activity 添加 URL Intent 过滤器。]]>
+          </section>
+        </stepElement>
+        <stepElement>
+          <action
+              key="url_assistant.url_mapper"
+              label="打开 URL 映射编辑器"
+              successMessage="已打开 URL 映射编辑器">
+          </action>
+        </stepElement>
+      </step>
+      <step label="添加处理 Intent 的逻辑">
+        <stepElement>
+          <section>
+            <![CDATA[当系统通过 Intent 过滤器启动 Activity 时，你可以使用 Intent 提供的数据来决定应用的响应方式。]]>
+          </section>
+        </stepElement>
+        <stepElement>
+          <section>
+            <![CDATA[选择每个已映射 URL 的 Activity 以插入入门代码。]]>
+          </section>
+        </stepElement>
+        <stepElement>
+          <action
+              key="url_assistant.insert_app_link_handling_code"
+              label="选择 Activity"
+              successMessage="已选择">
+          </action>
+        </stepElement>
+      </step>
+      <step label="关联网站">
+        <stepElement>
+          <section>
+            <![CDATA[通过 Digital Asset Links 文件将你的应用与网站关联。]]>
+          </section>
+        </stepElement>
+        <stepElement>
+          <action
+              key="url_assistant.dal_generator"
+              label="打开 Digital Asset Links 文件生成器"
+              successMessage="已打开 DAL 文件生成器">
+          </action>
+        </stepElement>
+      </step>
+      <step label="在设备或模拟器上测试">
+        <stepElement>
+          <section>
+            <![CDATA[通过在设备或模拟器上模拟启动 URL 来测试你的 Android 应用链接实现。]]>
+          </section>
+        </stepElement>
+        <stepElement>
+          <action
+              key="url_assistant.launch_app_via_app_link"
+              label="测试应用链接"
+              successMessage="已启动">
+          </action>
+        </stepElement>
+      </step>
+    </tutorial>
+  </feature>
+</tutorialBundle>

@@ -1,0 +1,9 @@
+[
+  {
+    "consentId": "rsch.send.usage.stat",
+    "version": "1.0",
+    "text": "允许 Google 收集 Android Studio 及相关工具的使用情况数据（例如功能使用方式、资源使用情况，以及软件包名称、类名称和插件配置等软件标识符）。这些数据有助于改进 Android Studio，并将按照 <a href=\"http://www.google.com/policies/privacy/\">Google 隐私权政策</a>进行收集。经过匿名化汇总的使用情况数据可能会与 Google 的合作伙伴共享，以改进 Android Studio。",
+    "printableName": "发送使用情况统计信息",
+    "accepted": "false"
+  }
+]

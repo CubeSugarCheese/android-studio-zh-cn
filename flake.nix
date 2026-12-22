@@ -58,7 +58,7 @@
         let
           plugin = pkgs.stdenvNoCC.mkDerivation {
             pname = "android-studio-zh-cn";
-            version = "262.9.0";
+            version = "262.10.0";
 
             src = pkgs.lib.fileset.toSource {
               root = ./.;
@@ -140,6 +140,9 @@
             packages = [
               pkgs.jdk25
               pkgs.python3
+              pkgs.ruff
+              pkgs.mypy
+              pkgs.basedpyright
             ]
             ++ pkgs.lib.optionals isLinux [
               pkgs.xorg-server

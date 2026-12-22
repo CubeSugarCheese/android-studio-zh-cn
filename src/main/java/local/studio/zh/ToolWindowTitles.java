@@ -25,7 +25,9 @@ public final class ToolWindowTitles implements ToolWindowManagerListener {
         Map.entry("Android Profiler", "性能分析器"),
         Map.entry("Resources Explorer", "资源管理器"),
         Map.entry("Build Variants", "构建变体"),
-        Map.entry("APK Project", "APK 项目")
+        Map.entry("APK Project", "APK 项目"),
+        Map.entry("App Links Assistant", "应用链接助手"),
+        Map.entry("Assistant", "助手")
     );
 
     private static void apply(ToolWindow tw) {

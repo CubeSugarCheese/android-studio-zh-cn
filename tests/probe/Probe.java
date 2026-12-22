@@ -33,6 +33,35 @@ public class Probe implements com.intellij.openapi.application.ApplicationStarte
    var aiPlugin = com.intellij.ide.plugins.PluginManagerCore.getPlugin(com.intellij.openapi.extensions.PluginId.getId("com.google.tools.ij.aiplugin"));
    System.out.println("AIV2 "+DynamicBundle.getResourceBundle(aiPlugin.getPluginClassLoader(),"messages.V2Bundle").getString("sml.studiobot.v2.agentSelection.selectAgent"));
    System.out.println("STUDIOLABS "+new com.android.tools.studio.labs.StudioLabsSettingsConfigurable().getDisplayName());
+   var am = com.intellij.openapi.actionSystem.ActionManager.getInstance();
+   for (String id : List.of("Android.AdbDevicePairing","AndroidConnectDebuggerAction","MakeGradleProject","CleanGradleProject","RebuildGradleProject","Android.AnalyzeApk","com.android.build.attribution.ui.OpenBuildAnalyzerAction","SelectBuildVariant","CompileAllSources","Android.SyncProject","android.deploy.ApplyChanges","android.deploy.CodeSwap","GoogleCloudTesting.TestRecorder","DeveloperServices.UrlAssistant","Android.AddCppToModule","OpenFile","HelpTopics","CollectZippedLogs","RestoreDefaultLayout","ResourceExplorer.open","Android Profiler","android.device.power.button","Logcat.ClearLogcat","Adtui.ZoomInAction","sml.KeepAllChanges","Android.Designer.ForceRefreshPreview")) {
+    var a = am.getAction(id);
+    System.out.println("ACTION "+id+" | "+(a == null ? "NULL" : a.getTemplatePresentation().getText()));
+   }
+   System.out.println("MEMSET "+new com.android.tools.idea.memorysettings.MemorySettingsConfigurable().getDisplayName());
+   System.out.println("DMDELETE "+new com.android.tools.idea.devicemanagerv2.DeleteDeviceAction().getTemplatePresentation().getText());
+   var consents = com.intellij.ide.gdpr.ConsentOptions.getInstance().getConsents().getFirst();
+   for (var c : consents) {
+    if ("rsch.send.usage.stat".equals(c.getId())) System.out.println("CONSENT "+c.getName());
+   }
+   var urlPlugin = com.intellij.ide.plugins.PluginManagerCore.getPlugin(com.intellij.openapi.extensions.PluginId.getId("com.google.applinkassistant"));
+   if (urlPlugin != null) {
+    var ub = urlPlugin.getPluginClassLoader().loadClass("com.google.urlassistant.util.UrlAssistantBundle");
+    System.out.println("URLASSIST "+ub.getMethod("message", String.class, Object[].class).invoke(null, "app.links.assistant.settings.displayname", new Object[0]));
+   }
+   var connCreator = new com.android.tools.idea.connection.assistant.ConnectionAssistantBundleCreator();
+   System.out.println("CONNASSIST "+(connCreator.getConfig() != null)+" "+(connCreator.getClass().getResource("/connection_assistant_bundle_zh.xml") != null));
+   System.out.println("MARKETING "+new com.android.tools.idea.marketing.configurable.MarketingConfigurable().getDisplayName());
+   var fbPlugin = com.intellij.ide.plugins.PluginManagerCore.getPlugin(com.intellij.openapi.extensions.PluginId.getId("com.google.services.firebase"));
+   if (fbPlugin != null) {
+    var fb = fbPlugin.getPluginClassLoader().loadClass("com.google.services.firebase.FirebaseBundle");
+    System.out.println("FIREBASE "+fb.getMethod("message", String.class, Object[].class).invoke(null, "ui.connect.input.panel.title", new Object[0]));
+   }
+   var trPlugin = com.intellij.ide.plugins.PluginManagerCore.getPlugin(com.intellij.openapi.extensions.PluginId.getId("com.google.gct.test.recorder"));
+   if (trPlugin != null) {
+    var cfg = trPlugin.getPluginClassLoader().loadClass("com.google.gct.testrecorder.settings.TestRecorderSettingsConfigurable").getDeclaredConstructor().newInstance();
+    System.out.println("TESTRECORDER "+cfg.getClass().getMethod("getDisplayName").invoke(cfg));
+   }
    if(Boolean.getBoolean("probe.ui"))UiTest.check();
    System.out.println("PROBE DONE");
   } catch(Throwable t){t.printStackTrace();}finally{System.out.flush();System.err.flush();System.exit(0);}

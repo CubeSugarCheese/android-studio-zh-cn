@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<tutorialBundle name="连接助手">
+  <welcome>
+    <![CDATA[手动管理 ADB 服务器时不支持连接助手。
+    要查看或更改 ADB 服务器配置，请转到
+    <i>设置 > 构建、执行、部署 > 调试器 > ADB 服务器生命周期管理</i>。
+    <br/>
+    <br/>
+    注意：如果在终端中使用非默认端口运行 adb，则必须在所有终端命令中通过 -P 标志指定服务器端口（例如 <i>adb -P 5038 devices</i>）。
+]]>
+  </welcome>
+</tutorialBundle>

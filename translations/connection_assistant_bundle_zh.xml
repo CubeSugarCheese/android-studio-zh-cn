@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<tutorialBundle
+    name="连接助手"
+    resourceRoot="/bundle/connection"
+    stepByStep="true">
+  <welcome>
+    <![CDATA[排查设备连接问题。]]>
+  </welcome>
+  <feature
+      name="排查设备连接问题。"
+      serviceId="connect.device">
+    <description>
+      <![CDATA[排查设备连接问题。]]>
+    </description>
+    <tutorial
+        key="analytics-troubleshoot-device-connection-android"
+        label="排查设备连接问题。"
+        remoteLink="https://developer.android.com/studio/run/device.html"
+        remoteLinkLabel="在浏览器中查看设备设置说明。">
+      <description>
+        <![CDATA[本指南可帮助你排查将应用连接到实体设备并在其上运行的问题。]]>
+      </description>
+      <step label="通过 USB 连接你的设备">
+        <stepElement>
+          <section>
+            <![CDATA[确认操作系统能够识别你的设备（它可能会显示为 USB 驱动器）。如果不确定，请点击下方按钮扫描已连接的 USB 设备，并检查列表中是否出现你的设备。]]>
+          </section>
+        </stepElement>
+        <stepElement>
+          <action
+              key="connection.list.devices"
+              label="重新扫描设备">
+          </action>
+        </stepElement>
+        <stepElement>
+          <section>
+            <![CDATA[如果计算机未检测到你的设备，请断开并重新连接设备，或尝试更换 USB 数据线。如果问题仍然存在，请点击下方的<b>下一步</b>。]]>
+          </section>
+        </stepElement>
+      </step>
+      <step label="启用 USB 调试">
+        <stepElement>
+          <section>
+            <![CDATA[要使 ADB 将你的设备识别为部署可调试 APK 的目标，你必须先在设备的开发者选项中启用 USB 调试。]]>
+          </section>
+        </stepElement>
+        <stepElement>
+          <section>
+            <![CDATA[根据你使用的 Android 版本，请按以下步骤操作：]]>
+          </section>
+        </stepElement>
+        <stepElement>
+          <section>
+            <![CDATA[
+            <ul>
+              <li>在 Android 8.0 及更高版本上，依次转到<b>设置 > 系统 > 关于手机</b>，并连续点击<b>版本号</b>七次。</li>
+              <li>在 Android 4.2 至 7.1.2 上，依次转到<b>设置 > 关于手机</b>，并连续点击<b>版本号</b>七次。</li>
+            </ul>]]>
+          </section>
+        </stepElement>
+        <stepElement>
+          <section>
+            <![CDATA[返回主<b>设置</b>菜单，在底部找到<b>开发者选项</b>。在<b>开发者选项</b>菜单中向下滚动并启用<b>USB 调试</b>。]]>
+          </section>
+        </stepElement>
+        <stepElement>
+          <image
+              src="/dev-options-nexus.png"
+              width="227"
+              height="403"/>
+        </stepElement>
+      </step>
+      <step label="重启 ADB（Android 调试桥）服务器">
+        <stepElement>
+          <section>
+            <![CDATA[如果完成上述步骤后仍未看到你的设备，请点击下方按钮停止并重启本地 ADB 服务器。这也会促使 ADB 重新搜索新设备。]]>
+          </section>
+        </stepElement>
+        <stepElement>
+          <section>
+            <![CDATA[如果重启 ADB 服务器后下方出现了你的设备，请尝试将应用部署到该设备。如果仍然遇到问题，请阅读更多排查步骤：<a href="https://d.android.com/r/studio-ui/troubleshoot-usb-connection">解决 USB 连接问题</a>。]]>
+          </section>
+        </stepElement>
+        <stepElement>
+          <action
+              key="connection.restart.adb"
+              label="重启 ADB 服务器">
+          </action>
+        </stepElement>
+      </step>
+    </tutorial>
+  </feature>
+</tutorialBundle>
