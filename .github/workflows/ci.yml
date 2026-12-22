@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  python-checks:
+    name: Python Lint, Format & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python linters and type checkers
+        run: python -m pip install --upgrade pip ruff mypy basedpyright
+
+      - name: Check formatting (ruff format)
+        run: ruff format --check build.py test.py install.py
+
+      - name: Lint (ruff check)
+        run: ruff check build.py test.py install.py
+
+      - name: Type check (mypy)
+        run: mypy build.py test.py install.py
+
+      - name: Type check (basedpyright)
+        run: basedpyright build.py test.py install.py
+
+  build-and-test:
+    name: Build & Smoke Test (Nix)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Cache Nix store
+        uses: nix-community/cache-nix-action@v6
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'flake.nix') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          gc-max-store-size-linux: 8G
+          purge: true
+          purge-prefixes: nix-${{ runner.os }}-
+          purge-created: 7
+
+      - name: Build pinned AI-262 package (nix build)
+        run: nix build
+
+      - name: Build open-ended 262+ package
+        run: >-
+          nix develop --command python3 build.py
+          --since-build 262
+          --until-build ""
+          --output dist/AndroidStudio-zh-CN-262-plus.zip
+
+      - name: Run headless smoke tests (pinned 262)
+        run: nix develop --command python3 test.py --zip result/AndroidStudio-zh-CN-262.zip
+
+      - name: Run headless smoke tests (open-ended 262+)
+        run: nix develop --command python3 test.py --zip dist/AndroidStudio-zh-CN-262-plus.zip
+
+      - name: Prepare build artifacts
+        run: |
+          mkdir -p artifacts
+          cp -L result/AndroidStudio-zh-CN-262.zip artifacts/
+          cp dist/AndroidStudio-zh-CN-262-plus.zip artifacts/
+          (cd artifacts && sha256sum AndroidStudio-zh-CN-*.zip > SHA256SUMS.txt)
+          cat artifacts/SHA256SUMS.txt
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-studio-zh-cn-packages
+          path: artifacts/*
+          retention-days: 14

@@ -1,0 +1,154 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (e.g. v262.10.0)"
+        required: true
+        type: string
+      prerelease:
+        description: "Mark as pre-release"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  python-checks:
+    name: Python Lint, Format & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python linters and type checkers
+        run: python -m pip install --upgrade pip ruff mypy basedpyright
+
+      - name: Run Python checks
+        run: |
+          ruff format --check build.py test.py install.py
+          ruff check build.py test.py install.py
+          mypy build.py test.py install.py
+          basedpyright build.py test.py install.py
+
+  build-and-release:
+    name: Build, Verify & Publish Release
+    needs: python-checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve release tag and verify plugin.xml version
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          PLUGIN_VERSION="$(python3 -c 'import re, pathlib; m = re.search(r"<version>([^<]+)</version>", pathlib.Path("src/main/resources/META-INF/plugin.xml").read_text("utf-8")); assert m; print(m.group(1))')"
+          TAG_BASE="${TAG#v}"
+          TAG_CORE="${TAG_BASE%%-*}"
+          if [ "$TAG_CORE" != "$PLUGIN_VERSION" ]; then
+            echo "::error::Tag $TAG does not match plugin.xml version $PLUGIN_VERSION"
+            exit 1
+          fi
+          IS_PRE="false"
+          if [ "$INPUT_PRERELEASE" = "true" ] || [[ "$TAG" == *-* ]]; then
+            IS_PRE="true"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$PLUGIN_VERSION" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$IS_PRE" >> "$GITHUB_OUTPUT"
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Cache Nix store
+        uses: nix-community/cache-nix-action@v6
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'flake.nix') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          gc-max-store-size-linux: 8G
+
+      - name: Build pinned AI-262 package (nix build)
+        run: nix build
+
+      - name: Build open-ended 262+ package
+        run: >-
+          nix develop --command python3 build.py
+          --since-build 262
+          --until-build ""
+          --output dist/AndroidStudio-zh-CN-262-plus.zip
+
+      - name: Run headless smoke tests (pinned 262)
+        run: nix develop --command python3 test.py --zip result/AndroidStudio-zh-CN-262.zip
+
+      - name: Run headless smoke tests (open-ended 262+)
+        run: nix develop --command python3 test.py --zip dist/AndroidStudio-zh-CN-262-plus.zip
+
+      - name: Prepare release assets and notes
+        run: |
+          mkdir -p release-assets
+          cp -L result/AndroidStudio-zh-CN-262.zip release-assets/
+          cp dist/AndroidStudio-zh-CN-262-plus.zip release-assets/
+          (cd release-assets && sha256sum AndroidStudio-zh-CN-*.zip > SHA256SUMS.txt)
+          python3 - << 'PY' > release-notes.md
+          from pathlib import Path
+          import re
+
+          xml = Path("src/main/resources/META-INF/plugin.xml").read_text("utf-8")
+          ver = re.search(r"<version>([^<]+)</version>", xml)
+          notes = re.search(r"<change-notes>(.*?)</change-notes>", xml, re.S)
+          sums = Path("release-assets/SHA256SUMS.txt").read_text("utf-8").strip()
+
+          print(f"## Android Studio 简体中文语言包 {ver.group(1) if ver else ''}")
+          print()
+          if notes:
+              print(notes.group(1).strip())
+              print()
+          print("### 下载包说明")
+          print("- `AndroidStudio-zh-CN-262.zip`：适用于 **Android Studio 2026.2.x（`AI-262.*`）**。")
+          print("- `AndroidStudio-zh-CN-262-plus.zip`：开放上限版本（`since-build=262`），适用于 **2026.2.x 及后续 `263+` 新版本**跨版本尝试。")
+          print()
+          print("### 安装方法")
+          print("1. 打开 Android Studio → `Settings` → `Plugins` → 齿轮图标 → `Install Plugin from Disk...`，选择下载的 `.zip` 并重启。")
+          print("2. 前往 `Settings` → `Appearance & Behavior` → `System Settings` → `Language and Region`，将语言切换为 **简体中文** 并重启。")
+          print()
+          print("### SHA-256 校验和")
+          print("```text")
+          print(sums)
+          print("```")
+          PY
+          cat release-notes.md
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: Android Studio zh-CN ${{ steps.meta.outputs.tag }}
+          body_path: release-notes.md
+          prerelease: ${{ steps.meta.outputs.prerelease }}
+          generate_release_notes: true
+          files: |
+            release-assets/AndroidStudio-zh-CN-262.zip
+            release-assets/AndroidStudio-zh-CN-262-plus.zip
+            release-assets/SHA256SUMS.txt

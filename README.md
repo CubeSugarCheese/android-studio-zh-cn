@@ -6,6 +6,7 @@
 
 ```text
 .
+├── .github/workflows/ # GitHub Actions CI 自动构建与 Release 发布工作流
 ├── flake.nix          # Nix 构建与开发测试依赖管理
 ├── flake.lock         # 锁定的 Nix 依赖版本
 ├── pyproject.toml     # Python 工具链 ruff / mypy / basedpyright 配置
@@ -74,6 +75,15 @@ python3 install.py --all
   STUDIO_HOME=/path/to/android-studio-263 python3 build.py --base-jar /path/to/localization-zh-263.jar
   ```
 - **运行时跨版本容错**：字节码补丁采用“SHA-256 精确匹配优先 + 精确字面量上界降级”两级校验；在同系列小版本或后续新版本中，即使类字节码有无关改动，仍能安全命中并汉化保留的英文文案（结构化槽位补丁 `ProjectView` 保持严格 SHA 保护以防栈帧异常）。
+
+## GitHub Actions CI 与自动 Release
+
+- **CI（`.github/workflows/ci.yml`）**：在推送到 `main` 或发起 PR 时自动运行 `ruff format --check`、`ruff check`、`mypy`、`basedpyright`，并通过 Nix 构建 `AndroidStudio-zh-CN-262.zip` 与开放上限包 `AndroidStudio-zh-CN-262-plus.zip`，执行 `zh-CN` / `en` 双语言无头冒烟测试并上传产物与 `SHA256SUMS.txt`。
+- **Release（`.github/workflows/release.yml`）**：推送与 `src/main/resources/META-INF/plugin.xml` 版本一致的标签即可自动校验、测试并发布 GitHub Release（带 `-` 后缀的标签如 `v262.10.0-rc1` 会自动标记为 Pre-release）：
+  ```bash
+  git tag v262.10.0
+  git push origin v262.10.0
+  ```
 
 ## 非 Nix 环境
 
