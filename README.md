@@ -53,12 +53,133 @@ python3 test.py --gui
 
 # 清理残留 AS 进程并安装到本机 Android Studio 插件目录（加 --build 自动通过 nix develop 重建）
 python3 install.py --build
+
+# 查看本机检测到的所有 Android Studio 版本目录
+python3 install.py --list
+
+# 安装到指定版本或全部已安装的 Android Studio（含 Canary / Preview）
+python3 install.py --target 2026.2
+python3 install.py --all
 ```
+
+## 多版本 Android Studio 适配（2026.2.x 及 263+ 新版本）
+
+- **自动识别版本构建**：`build.py` 会从 `STUDIO_HOME/product-info.json`（或 `build.txt`）自动识别分支号（如 `262`、`263`），动态生成对应 `plugin.xml` 的 `since-build` / `until-build` 与 `dist/AndroidStudio-zh-CN-<branch>.zip`。
+- **自定义兼容范围与基础包**：
+  ```bash
+  # 生成开放上限版本包（兼容 262 及后续新版本）
+  python3 build.py --since-build 262 --until-build ""
+
+  # 针对其他版本指定对应基础中文包构建（非 262 分支会自动跨 JAR 定位/跳过变动 bundle）
+  STUDIO_HOME=/path/to/android-studio-263 python3 build.py --base-jar /path/to/localization-zh-263.jar
+  ```
+- **运行时跨版本容错**：字节码补丁采用“SHA-256 精确匹配优先 + 精确字面量上界降级”两级校验；在同系列小版本或后续新版本中，即使类字节码有无关改动，仍能安全命中并汉化保留的英文文案（结构化槽位补丁 `ProjectView` 保持严格 SHA 保护以防栈帧异常）。
 
 ## 非 Nix 环境
 
-设置 `STUDIO_HOME` 指向 Android Studio 2026.2.2 安装目录，并传入 `BASE_JAR` 或使用 `--fetch` 下载基础中文资源包：
+### 1. 必需依赖
+
+- **Android Studio 2026.2.2（`AI-262`）**
+- **JDK 25**（需提供 `javac`、`java`、`jar`）
+- **Python 3.12+**（`build.py`、`test.py`、`install.py` 仅依赖标准库，无需额外第三方包）
+- **GUI 测试可选依赖（仅 Linux 运行 `test.py --gui` 时需要）**：`Xvfb`、基础 X11/OpenGL/字体库，以及已安装至少一个平台（`platforms/`）的 Android SDK（`ANDROID_HOME`）
+- **Python 开发检查工具（可选）**：`ruff`、`mypy`、`basedpyright`
+
+### 2. 各平台安装依赖
+
+#### Ubuntu / Debian
 
 ```bash
-STUDIO_HOME=/path/to/android-studio python3 build.py --fetch
+# 基础构建与无头测试依赖（JDK 25 可通过 Adoptium/Temurin、SDKMAN 或发行版源安装）
+sudo apt update
+sudo apt install -y python3
+
+# 如需运行 GUI 测试（test.py --gui）
+sudo apt install -y xvfb libasound2t64 libfontconfig1 libfreetype6 libgl1 \
+  libx11-6 libxcomposite1 libxcursor1 libxdamage1 libxext6 libxfixes3 \
+  libxi6 libxinerama1 libxkbcommon0 libxrandr2 libxrender1 libxss1 libxtst6
+```
+
+#### Arch Linux
+
+```bash
+# 基础构建与无头测试依赖
+sudo pacman -S --needed jdk25-openjdk python
+
+# 如需运行 GUI 测试（test.py --gui）
+sudo pacman -S --needed xorg-server-xvfb alsa-lib fontconfig freetype2 libglvnd \
+  libx11 libxcomposite libxcursor libxext libxfixes libxi libxinerama \
+  libxkbcommon libxrandr libxrender libxscrnsaver libxtst
+```
+
+#### Fedora
+
+```bash
+# 基础构建与无头测试依赖（JDK 25 如源中未提供可通过 Adoptium/SDKMAN 安装）
+sudo dnf install -y python3
+
+# 如需运行 GUI 测试（test.py --gui）
+sudo dnf install -y xorg-x11-server-Xvfb alsa-lib fontconfig freetype mesa-libGL \
+  libX11 libXcomposite libXcursor libXext libXfixes libXi libXinerama \
+  libxkbcommon libXrandr libXrender libXScrnSaver libXtst
+```
+
+#### macOS（Homebrew）
+
+```bash
+brew install openjdk@25 python@3.12
+# 将 openjdk@25 加入 PATH（按 Homebrew 提示配置）
+export PATH="$(brew --prefix openjdk@25)/bin:$PATH"
+```
+
+#### Python Lint / 格式化 / 类型检查工具（可选）
+
+可使用 `uv`、`pipx` 或虚拟环境安装：
+
+```bash
+# 方式一：uv
+uv tool install ruff
+uv tool install mypy
+uv tool install basedpyright
+
+# 方式二：venv + pip
+python3 -m venv .venv
+source .venv/bin/activate
+pip install ruff mypy basedpyright
+```
+
+### 3. 设置环境变量并构建 / 测试 / 安装
+
+将 `STUDIO_HOME` 指向 Android Studio 2026.2.2 安装目录，并传入 `BASE_JAR` 或使用 `--fetch` 自动下载并校验基础中文资源包（`localization-zh-262.jar`）：
+
+```bash
+# Linux 示例
+export STUDIO_HOME=/opt/android-studio
+
+# macOS 示例
+# export STUDIO_HOME="/Applications/Android Studio.app/Contents"
+
+# 首次构建（自动下载并校验基础包到 dependencies/localization-zh-262.jar）
+python3 build.py --fetch
+
+# 后续离线构建
+python3 build.py
+
+# 无头冒烟测试
+python3 test.py
+
+# 完整 GUI 测试（Linux 需先安装 Xvfb，且配置 ANDROID_HOME）
+ANDROID_HOME="$HOME/Android/Sdk" python3 test.py --gui
+
+# 安装到本机 Android Studio 插件目录
+python3 install.py
+```
+
+运行 Python 代码检查：
+
+```bash
+ruff format --check build.py test.py install.py
+ruff check build.py test.py install.py
+mypy build.py test.py install.py
+basedpyright build.py test.py install.py
 ```

@@ -2,10 +2,13 @@ package local.studio.zh;
 
 import com.intellij.openapi.diagnostic.Logger;
 import com.intellij.util.lang.UrlClassLoader;
-import org.jetbrains.org.objectweb.asm.*;
-import java.security.MessageDigest;
-import java.util.HexFormat;
 import java.util.Map;
+import local.studio.zh.patch.BytecodePatcher;
+import org.jetbrains.org.objectweb.asm.ClassReader;
+import org.jetbrains.org.objectweb.asm.ClassVisitor;
+import org.jetbrains.org.objectweb.asm.ClassWriter;
+import org.jetbrains.org.objectweb.asm.MethodVisitor;
+import org.jetbrains.org.objectweb.asm.Opcodes;
 
 /**
  * Adapts ChooseApiLevelDialog ("Help me choose") and DistributionChartComponent on AI-262:
@@ -34,21 +37,13 @@ final class ApiLevelDialogFix {
         patchChart(loader);
     }
 
-    private static byte[] readVerified(UrlClassLoader loader, String className, String expectedSha) throws Exception {
-        byte[] original = loader.getResourceAsBytes(className.replace('.', '/') + ".class", false);
-        if (original == null) {
-            return null;
-        }
-        String sha = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(original));
-        return expectedSha.equals(sha) ? original : null;
-    }
-
     private static void patchDialog(UrlClassLoader loader) {
         try {
-            byte[] original = readVerified(loader, DIALOG_CLASS, DIALOG_SHA);
+            byte[] original = loader.getResourceAsBytes(DIALOG_CLASS.replace('.', '/') + ".class", false);
             if (original == null) {
                 return;
             }
+            boolean exactSha = DIALOG_SHA.equals(BytecodePatcher.sha256(original));
             ClassReader reader = new ClassReader(original);
             ClassWriter writer = new ClassWriter(reader, 0);
             int[] hits = new int[1];
@@ -77,6 +72,9 @@ final class ApiLevelDialogFix {
                 }
             }, 0);
             if (hits[0] != 1) {
+                if (exactSha) {
+                    Logger.getInstance(ApiLevelDialogFix.class).warn("Unexpected ChooseApiLevelDialog hit count: " + hits[0]);
+                }
                 return;
             }
             loader.consumeClassData(DIALOG_CLASS, writer.toByteArray());
@@ -88,10 +86,11 @@ final class ApiLevelDialogFix {
 
     private static void patchChart(UrlClassLoader loader) {
         try {
-            byte[] original = readVerified(loader, CHART_CLASS, CHART_SHA);
+            byte[] original = loader.getResourceAsBytes(CHART_CLASS.replace('.', '/') + ".class", false);
             if (original == null) {
                 return;
             }
+            boolean exactSha = CHART_SHA.equals(BytecodePatcher.sha256(original));
             ClassReader reader = new ClassReader(original);
             ClassWriter writer = new ClassWriter(reader, 0);
             int[] hits = new int[1];
@@ -117,7 +116,7 @@ final class ApiLevelDialogFix {
                     };
                 }
             }, 0);
-            if (hits[0] != 14) {
+            if (exactSha ? hits[0] != 14 : (hits[0] == 0 || hits[0] > 14)) {
                 return;
             }
             loader.consumeClassData(CHART_CLASS, writer.toByteArray());

@@ -14,7 +14,7 @@ from typing import Literal, cast
 from xml.sax.saxutils import quoteattr
 from zipfile import ZipFile
 
-from build import OUTPUT, PLUGIN, ROOT, studio_home
+from build import PLUGIN, ROOT, default_output_for, studio_home
 
 Mode = Literal["headless", "templates", "welcome"]
 LocaleCode = Literal["zh-CN", "en"]
@@ -117,7 +117,7 @@ REQUIRED_STARTUP_LOGS = (
 @dataclass(frozen=True)
 class TestArgs:
     gui: bool
-    plugin_zip: Path
+    plugin_zip: Path | None
 
 
 @dataclass(frozen=True)
@@ -138,11 +138,12 @@ def parse_args(argv: list[str] | None = None) -> TestArgs:
     parser.add_argument(
         "--zip",
         type=Path,
-        default=OUTPUT,
-        help="path to the built plugin zip archive",
+        default=None,
+        help="built plugin zip archive (defaults to dist/AndroidStudio-zh-CN-<branch>.zip)",
     )
     ns = parser.parse_args(argv)
-    return TestArgs(gui=bool(ns.gui), plugin_zip=cast(Path, ns.zip).resolve())
+    zip_arg = cast(Path | None, ns.zip)
+    return TestArgs(gui=bool(ns.gui), plugin_zip=zip_arg.resolve() if zip_arg else None)
 
 
 def prepare(paths: TestPaths, plugin_zip: Path) -> None:
@@ -352,14 +353,16 @@ def run_gui_suite(paths: TestPaths, env: dict[str, str], plugin_zip: Path) -> No
 def main(argv: list[str] | None = None) -> None:
     os.chdir(ROOT)
     args = parse_args(argv)
+    studio = studio_home()
+    plugin_zip = args.plugin_zip or default_output_for(studio).resolve()
     profile = (ROOT / "build/ide").resolve()
     paths = TestPaths(
-        studio=studio_home(),
+        studio=studio,
         profile=profile,
         results=ROOT / "build/results",
         options=profile / "config/options",
     )
-    prepare(paths, args.plugin_zip)
+    prepare(paths, plugin_zip)
 
     environment = dict(os.environ)
     studio_ld_path = environment.get("STUDIO_LD_LIBRARY_PATH")
@@ -371,9 +374,9 @@ def main(argv: list[str] | None = None) -> None:
 
     locales: tuple[LocaleCode, ...] = ("zh-CN", "en")
     for locale in locales:
-        launch(paths, environment, "headless", args.plugin_zip, locale)
+        launch(paths, environment, "headless", plugin_zip, locale)
     if args.gui:
-        run_gui_suite(paths, environment, args.plugin_zip)
+        run_gui_suite(paths, environment, plugin_zip)
 
 
 if __name__ == "__main__":

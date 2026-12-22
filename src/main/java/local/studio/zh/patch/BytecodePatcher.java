@@ -13,8 +13,16 @@ import org.jetbrains.org.objectweb.asm.MethodVisitor;
 import org.jetbrains.org.objectweb.asm.Opcodes;
 
 /**
- * Shared SHA-256-verified ASM bytecode patcher for LDC string constants and
+ * Shared ASM bytecode patcher for LDC string constants and
  * StringConcatFactory.makeConcatWithConstants recipes.
+ *
+ * <p>Uses a two-tier verification model for multi-version Android Studio compatibility:
+ * <ul>
+ *   <li><b>Exact SHA-256 match</b>: enforces exact LDC and INDY hit counts and warns on drift.</li>
+ *   <li><b>Cross-version fallback</b> (minor/major Studio updates where unrelated bytecode changed):
+ *       applies verified exact-literal replacements when at least one target matches and hit counts
+ *       do not exceed the audited upper bounds.</li>
+ * </ul>
  */
 public final class BytecodePatcher {
     private static final Logger LOG = Logger.getInstance(BytecodePatcher.class);
@@ -41,10 +49,13 @@ public final class BytecodePatcher {
         int expectedIndyHits
     ) {
         try {
-            byte[] original = readVerified(loader, className, expectedSha);
+            byte[] original = loader.getResourceAsBytes(className.replace('.', '/') + ".class", false);
             if (original == null) {
                 return 0;
             }
+            String actualSha = sha256(original);
+            boolean exactSha = expectedSha.equals(actualSha);
+
             ClassReader reader = new ClassReader(original);
             ClassWriter writer = new ClassWriter(reader, 0);
             int[] hits = new int[2];
@@ -95,14 +106,35 @@ public final class BytecodePatcher {
                     };
                 }
             }, 0);
-            if (hits[0] != expectedLdcHits || hits[1] != expectedIndyHits) {
-                LOG.warn(
-                    "Unexpected patch hit count for " + className
-                        + ": ldc=" + hits[0] + "/" + expectedLdcHits
-                        + " indy=" + hits[1] + "/" + expectedIndyHits
+
+            if (exactSha) {
+                if (hits[0] != expectedLdcHits || hits[1] != expectedIndyHits) {
+                    LOG.warn(
+                        "Unexpected patch hit count for " + className
+                            + ": ldc=" + hits[0] + "/" + expectedLdcHits
+                            + " indy=" + hits[1] + "/" + expectedIndyHits
+                    );
+                    return 0;
+                }
+            } else {
+                boolean hasHits = hits[0] > 0 || hits[1] > 0;
+                boolean withinBounds = hits[0] <= expectedLdcHits && hits[1] <= expectedIndyHits;
+                if (!hasHits || !withinBounds) {
+                    LOG.debug(
+                        "Cross-version skip for " + className
+                            + " (sha=" + actualSha.substring(0, 12)
+                            + ", ldc=" + hits[0] + "/" + expectedLdcHits
+                            + ", indy=" + hits[1] + "/" + expectedIndyHits + ")"
+                    );
+                    return 0;
+                }
+                LOG.debug(
+                    "Cross-version patch applied to " + className
+                        + " (ldc=" + hits[0] + "/" + expectedLdcHits
+                        + ", indy=" + hits[1] + "/" + expectedIndyHits + ")"
                 );
-                return 0;
             }
+
             loader.consumeClassData(className, writer.toByteArray());
             return 1;
         } catch (Exception | LinkageError e) {
@@ -111,20 +143,17 @@ public final class BytecodePatcher {
         }
     }
 
+    public static String sha256(byte[] bytes) throws Exception {
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+    }
+
     public static void report(Logger log, String label, int actual, int expected) {
         if (actual == expected) {
             log.info("Localized " + label);
+        } else if (actual > 0) {
+            log.info("Localized " + label + " (" + actual + "/" + expected + " classes matched)");
         } else {
-            log.warn("Partial localization for " + label + ": " + actual + "/" + expected + " classes");
+            log.warn("No classes localized for " + label + " (0/" + expected + ")");
         }
-    }
-
-    private static byte[] readVerified(UrlClassLoader loader, String className, String expectedSha) throws Exception {
-        byte[] original = loader.getResourceAsBytes(className.replace('.', '/') + ".class", false);
-        if (original == null) {
-            return null;
-        }
-        String sha = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(original));
-        return expectedSha.equals(sha) ? original : null;
     }
 }
