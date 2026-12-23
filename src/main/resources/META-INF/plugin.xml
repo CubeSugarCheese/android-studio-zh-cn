@@ -1,11 +1,11 @@
 <idea-plugin>
   <id>local.androidstudio.lang.zhCN</id>
   <name>Android Studio 简体中文语言包</name>
-  <version>262.10.0</version>
+  <version>262.11.0</version>
   <idea-version since-build="262" until-build="262.*"/>
   <vendor>本地定制版</vendor>
   <description>适用于 Android Studio AI-262 系列的非官方简体中文界面资源。启用后，在 Language and Region 中选择简体中文并重启。包含针对 2026.2.2 的 Android 开发工具译文。基础资源来自 buffcow 的 262 版中文语言包。</description>
-  <change-notes>为 Android Studio 2026.2.2 补译菜单栏、主工具栏、设备管理器、正在运行的设备、Wi-Fi 配对、连接助手、应用链接助手、数据共享、Studio 实验室、核心设置页、项目结构、构建分析器、AGP 升级助手、APK/DEX 分析器、翻译编辑器、布局检查器、应用质量洞察（Android Vitals 与 Crashlytics）、网络检查器、设备资源管理器、Design Tools/Navigation Editor、Device Streaming、NDK、Espresso 测试录制器及 Gemini 智能体与本地 Gemma 界面。</change-notes>
+  <change-notes>262.11.0 新增完整汉化：Firebase 助手（欢迎页、全部 15 个功能与 25 份 Kotlin/Java 教程）、AGP 升级助手（全部 227 条资源与 64 个界面/重构类）、Android SDK 升级助手（完整 UI 与 API 27/28/32/35/36/37 详细升级指南）、新增功能 What's New（2025.3.1–2026.2.2 全部 10 个版本与目录切换）、应用链接助手（全部 369 条资源与 9 个视图/弹窗类）及主菜单剩余项（分析或调试 APK…、演示助手、即时运行）；修复项目打开时工具窗口标题设置的 EDT 线程断言问题。</change-notes>
   <category>IDE Localization</category>
   <depends>com.intellij.modules.platform</depends>
   <extensions defaultExtensionNs="com.intellij">
