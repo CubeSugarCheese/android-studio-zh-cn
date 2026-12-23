@@ -1080,6 +1080,25 @@ public final class AndroidViewsPatch {
             Map.of("Dimension: \u0001 x \u0001", "尺寸：\u0001 x \u0001"),
             1, 1
         );
-        BytecodePatcher.report(LOG, "Android tool windows, insights, banners, and notifications", count, 78);
+        count += BytecodePatcher.patch(
+            loader,
+            "com.android.tools.idea.assistant.view.TutorialCard$FooterNav",
+            "d7b80034299ded208e0aab0a15cf1540e9cb6ae4e581aeb56eb7d7eb38494312",
+            Map.of(),
+            Map.of("Back to \u0001", "返回 \u0001"),
+            0, 1
+        );
+        count += BytecodePatcher.patch(
+            loader,
+            "com.android.tools.idea.assistant.view.TutorialCard$StepByStepFooter",
+            "3c94ef38ab656217133c1c4b715f9f86835a776e6d8511a0d7c2509c5b6ca1ae",
+            Map.of(
+                "Previous", "上一步",
+                "Next", "下一步",
+                "Finish", "完成"
+            ),
+            4
+        );
+        BytecodePatcher.report(LOG, "Android tool windows, insights, banners, and notifications", count, 80);
     }
 }

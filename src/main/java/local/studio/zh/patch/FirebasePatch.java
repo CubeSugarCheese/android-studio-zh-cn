@@ -3,6 +3,13 @@ package local.studio.zh.patch;
 import com.intellij.openapi.diagnostic.Logger;
 import com.intellij.util.lang.UrlClassLoader;
 import java.util.Map;
+import org.jetbrains.org.objectweb.asm.ClassReader;
+import org.jetbrains.org.objectweb.asm.ClassVisitor;
+import org.jetbrains.org.objectweb.asm.ClassWriter;
+import org.jetbrains.org.objectweb.asm.Label;
+import org.jetbrains.org.objectweb.asm.MethodVisitor;
+import org.jetbrains.org.objectweb.asm.Opcodes;
+import org.jetbrains.org.objectweb.asm.Type;
 
 /** Localizes Firebase onboarding and Crashlytics insights UI. */
 public final class FirebasePatch {
@@ -157,6 +164,70 @@ public final class FirebasePatch {
             Map.of(),
             2, 0
         );
-        BytecodePatcher.report(LOG, "Firebase onboarding and Crashlytics insights UI", count, 11);
+        count += patchTutorialBundleStream(loader);
+        BytecodePatcher.report(LOG, "Firebase onboarding and Crashlytics insights UI", count, 12);
+    }
+
+    private static int patchTutorialBundleStream(UrlClassLoader loader) {
+        String className = "com.google.services.firebase.FirebaseTutorialBundleCacheManager";
+        try {
+            byte[] original = loader.getResourceAsBytes(className.replace('.', '/') + ".class", false);
+            if (original == null) {
+                return 0;
+            }
+            ClassReader reader = new ClassReader(original);
+            ClassWriter writer = new ClassWriter(reader, ClassWriter.COMPUTE_FRAMES) {
+                @Override
+                protected ClassLoader getClassLoader() {
+                    return loader;
+                }
+            };
+            int[] hits = new int[1];
+            reader.accept(new ClassVisitor(Opcodes.ASM9, writer) {
+                @Override
+                public MethodVisitor visitMethod(
+                    int access,
+                    String name,
+                    String desc,
+                    String sig,
+                    String[] exceptions
+                ) {
+                    MethodVisitor out = super.visitMethod(access, name, desc, sig, exceptions);
+                    if (!"getTutorialStream".equals(name) || !"()Ljava/io/InputStream;".equals(desc)) {
+                        return out;
+                    }
+                    hits[0]++;
+                    return new MethodVisitor(Opcodes.ASM9, out) {
+                        @Override
+                        public void visitCode() {
+                            super.visitCode();
+                            Label fallback = new Label();
+                            super.visitLdcInsn(Type.getObjectType(className.replace('.', '/')));
+                            super.visitLdcInsn("/firebase_tutorial_bundle_zh.xml");
+                            super.visitMethodInsn(
+                                Opcodes.INVOKEVIRTUAL,
+                                "java/lang/Class",
+                                "getResourceAsStream",
+                                "(Ljava/lang/String;)Ljava/io/InputStream;",
+                                false
+                            );
+                            super.visitInsn(Opcodes.DUP);
+                            super.visitJumpInsn(Opcodes.IFNULL, fallback);
+                            super.visitInsn(Opcodes.ARETURN);
+                            super.visitLabel(fallback);
+                            super.visitInsn(Opcodes.POP);
+                        }
+                    };
+                }
+            }, 0);
+            if (hits[0] != 1) {
+                return 0;
+            }
+            loader.consumeClassData(className, writer.toByteArray());
+            return 1;
+        } catch (Exception | LinkageError e) {
+            LOG.warn("Skipping Firebase tutorial bundle localization", e);
+            return 0;
+        }
     }
 }

@@ -61,6 +61,9 @@ REQUIRED_ZH_STRINGS = (
     "MARKETING 消息与通知",
     "FIREBASE 连接到 Firebase",
     "TESTRECORDER Espresso 测试录制器",
+    "AGPUPGRADE AGP 升级助手",
+    "WHATSNEWDOC true Rabbit 2",
+    "TARGETSDK Android SDK 升级助手",
 )
 
 REQUIRED_EN_STRINGS = (
@@ -111,6 +114,7 @@ REQUIRED_STARTUP_LOGS = (
     "Localized Espresso Test Recorder settings and actions",
     "Localized App Links Assistant tutorial bundle",
     "Localized Firebase onboarding and Crashlytics insights UI",
+    "Localized Android SDK Upgrade Assistant UI",
 )
 
 

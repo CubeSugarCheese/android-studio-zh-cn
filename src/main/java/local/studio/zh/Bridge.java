@@ -23,6 +23,7 @@ import local.studio.zh.patch.DirectAccessPatch;
 import local.studio.zh.patch.FirebasePatch;
 import local.studio.zh.patch.GeminiPatch;
 import local.studio.zh.patch.NdkPatch;
+import local.studio.zh.patch.TargetSdkAssistantPatch;
 import local.studio.zh.patch.TestRecorderPatch;
 import local.studio.zh.patch.UrlAssistantPatch;
 
@@ -40,7 +41,8 @@ public final class Bridge implements ApplicationInitializedListener {
         "com.google.gct.directaccess",
         "com.google.gct.test.recorder",
         "com.google.applinkassistant",
-        "com.google.services.firebase"
+        "com.google.services.firebase",
+        "com.google.targetsdkversionassistant"
     );
 
     @Override
@@ -103,6 +105,7 @@ public final class Bridge implements ApplicationInitializedListener {
             case "com.google.gct.test.recorder" -> TestRecorderPatch.install(loader);
             case "com.google.applinkassistant" -> UrlAssistantPatch.install(loader);
             case "com.google.services.firebase" -> FirebasePatch.install(loader);
+            case "com.google.targetsdkversionassistant" -> TargetSdkAssistantPatch.install(loader);
             default -> {}
         }
     }

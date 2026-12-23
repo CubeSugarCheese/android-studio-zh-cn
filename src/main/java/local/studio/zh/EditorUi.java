@@ -102,6 +102,27 @@ final class EditorUi {
         );
         count += BytecodePatcher.patch(
             loader,
+            WHATS_NEW_PREFIX + "WhatsNewEditorPanelKt$TableOfContents$1$2",
+            "aaae0b63ea5349285b0a87a118551b47008f714e2df4ba0d3c795f799a592f68",
+            Map.of("Menu", "菜单"),
+            1
+        );
+        count += BytecodePatcher.patch(
+            loader,
+            "com.android.tools.idea.whatsnew.assistant.v2.model.WhatsNewDocumentLoaderImpl",
+            "6441d3f4d56669880a207e3fd544a0299d0b864cc56d69966c4b5717122b63d6",
+            Map.of("/whats-new.zip", "/whats-new-zh.zip"),
+            1
+        );
+        count += BytecodePatcher.patch(
+            loader,
+            "com.android.tools.idea.whatsnew.assistant.v2.model.WhatsNewMarkdownParser",
+            "ddde9e7aaa2e86d8329ff41b02efb3b39a6e36637c2eba41adc63a5f3e4aced3",
+            Map.of("What's New in Android Studio ", "新增功能："),
+            1
+        );
+        count += BytecodePatcher.patch(
+            loader,
             "com.android.build.output.LongDownloadsNotifier",
             "9bea8b7f0f58f25687d86b327b226da84ef0302aa387c668a77ed1e35f23d697",
             Map.of("Sync is taking a significant amount of time to download dependencies.", "同步下载依赖耗时较长。"),
@@ -210,7 +231,7 @@ final class EditorUi {
             ),
             4
         );
-        BytecodePatcher.report(LOG, "editor sync banners and What's New tab", count, 18);
+        BytecodePatcher.report(LOG, "editor sync banners and What's New tab", count, 21);
     }
 
     static void installDirectAccess(UrlClassLoader loader) {

@@ -1,6 +1,8 @@
 package local.studio.zh;
 
 import com.intellij.DynamicBundle;
+import com.intellij.openapi.application.Application;
+import com.intellij.openapi.application.ApplicationManager;
 import com.intellij.openapi.wm.ToolWindow;
 import com.intellij.openapi.wm.ToolWindowManager;
 import com.intellij.openapi.wm.ex.ToolWindowManagerListener;
@@ -36,6 +38,18 @@ public final class ToolWindowTitles implements ToolWindowManagerListener {
         }
         String translated = TITLES.get(tw.getId());
         if (translated == null) {
+            return;
+        }
+        Application app = ApplicationManager.getApplication();
+        if (app != null && !app.isDispatchThread()) {
+            app.invokeLater(() -> applyOnEdt(tw, translated));
+        } else {
+            applyOnEdt(tw, translated);
+        }
+    }
+
+    private static void applyOnEdt(ToolWindow tw, String translated) {
+        if (tw.isDisposed()) {
             return;
         }
         if (!translated.equals(tw.getStripeTitle())) {

@@ -15,6 +15,7 @@ import shutil
 import subprocess
 from typing import cast
 import urllib.request
+import xml.etree.ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
@@ -293,6 +294,90 @@ def render_plugin_xml(
     return rendered.encode("utf-8")
 
 
+def build_firebase_tutorial_xml(studio: Path) -> bytes | None:
+    firebase_jar = studio / "plugins/firebase/lib/firebase.jar"
+    if not firebase_jar.is_file():
+        return None
+    with ZipFile(firebase_jar) as zf:
+        if "firebase_tutorial_bundle.xml" not in zf.namelist():
+            return None
+        raw = zf.read("firebase_tutorial_bundle.xml")
+
+    mapping = cast(
+        dict[str, dict[str, str]],
+        json.loads(Path("translations/firebase_assistant.json").read_text("utf-8")),
+    )
+    welcome_map = mapping.get("welcome", {})
+    desc_map = mapping.get("descriptions", {})
+    tut_label_map = mapping.get("tutorial_labels", {})
+    remote_link_map = mapping.get("remote_link_labels", {})
+    step_label_map = mapping.get("step_labels", {})
+    action_label_map = mapping.get("action_labels", {})
+    action_msg_map = mapping.get("action_success_messages", {})
+    section_map = mapping.get("sections", {})
+
+    def normalize(text: str | None) -> str:
+        return re.sub(r"\s+", " ", (text or "").strip())
+
+    root = ET.fromstring(raw)
+    for el in root.findall("welcome"):
+        translated = welcome_map.get(normalize(el.text))
+        if translated is not None:
+            el.text = translated
+    for el in root.iter("description"):
+        translated = desc_map.get(normalize(el.text))
+        if translated is not None:
+            el.text = translated
+    for el in root.iter("tutorial"):
+        label = el.attrib.get("label")
+        if label and label in tut_label_map:
+            el.attrib["label"] = tut_label_map[label]
+        link_label = el.attrib.get("remoteLinkLabel")
+        if link_label and link_label in remote_link_map:
+            el.attrib["remoteLinkLabel"] = remote_link_map[link_label]
+    for el in root.iter("step"):
+        label = el.attrib.get("label")
+        if label and label in step_label_map:
+            el.attrib["label"] = step_label_map[label]
+    for el in root.iter("action"):
+        label = el.attrib.get("label")
+        if label and label in action_label_map:
+            el.attrib["label"] = action_label_map[label]
+        msg = el.attrib.get("successMessage")
+        if msg and msg in action_msg_map:
+            el.attrib["successMessage"] = action_msg_map[msg]
+    for el in root.iter("section"):
+        translated = section_map.get(normalize(el.text))
+        if translated is not None:
+            el.text = translated
+
+    return cast(bytes, ET.tostring(root, encoding="utf-8", xml_declaration=True))
+
+
+def build_whats_new_zip(studio: Path) -> bytes | None:
+    content_jar = studio / "plugins/android/lib/whats-new-content.jar"
+    if not content_jar.is_file():
+        return None
+    with ZipFile(content_jar) as zf:
+        if "whats-new.zip" not in zf.namelist():
+            return None
+        original_zip = zf.read("whats-new.zip")
+
+    translated_dir = Path("translations/whats_new")
+    overrides = (
+        {f"md/{path.name}": path.read_bytes() for path in sorted(translated_dir.glob("*.md"))}
+        if translated_dir.is_dir()
+        else {}
+    )
+    merged: dict[str, bytes] = {}
+    with ZipFile(io.BytesIO(original_zip)) as inner:
+        for info in inner.infolist():
+            if info.is_dir():
+                continue
+            merged[info.filename] = overrides.get(info.filename, inner.read(info.filename))
+    return pack_archive(merged)
+
+
 def pack_archive(entries: dict[str, bytes]) -> bytes:
     target = io.BytesIO()
     with ZipFile(target, "w") as jar:
@@ -370,6 +455,12 @@ def build(argv: list[str] | None = None) -> Path:
     side: dict[str, bytes] = {helper: entries[helper]}
     for xml_name in SIDE_XML_FILES:
         side[xml_name] = (Path("translations") / xml_name).read_bytes()
+    firebase_xml = build_firebase_tutorial_xml(studio)
+    if firebase_xml is not None:
+        side["firebase_tutorial_bundle_zh.xml"] = firebase_xml
+    whats_new_zip = build_whats_new_zip(studio)
+    if whats_new_zip is not None:
+        side["whats-new-zh.zip"] = whats_new_zip
 
     for name, values in bundles.items():
         header = f"# Adapted for Android Studio AI-{studio_ver.branch}. See META-INF/NOTICE.txt\n"

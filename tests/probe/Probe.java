@@ -62,6 +62,14 @@ public class Probe implements com.intellij.openapi.application.ApplicationStarte
     var cfg = trPlugin.getPluginClassLoader().loadClass("com.google.gct.testrecorder.settings.TestRecorderSettingsConfigurable").getDeclaredConstructor().newInstance();
     System.out.println("TESTRECORDER "+cfg.getClass().getMethod("getDisplayName").invoke(cfg));
    }
+   System.out.println("AGPUPGRADE "+DynamicBundle.getResourceBundle(AndroidBundle.class.getClassLoader(),"messages.AgpUpgradeBundle").getString("agpUpgradeRefactoringProcessor.usageView.header"));
+   var wnLoader = Class.forName("com.android.tools.idea.whatsnew.assistant.v2.model.WhatsNewDocumentLoaderImpl");
+   var wnParser = Class.forName("com.android.tools.idea.whatsnew.assistant.v2.model.WhatsNewMarkdownParser");
+   var wnDoc = wnParser.getMethod("parseMarkdown", com.android.repository.Revision.class, String.class)
+       .invoke(wnParser.getField("INSTANCE").get(null), com.android.repository.Revision.parseRevision("2026.2.2"), "# 新增功能：Rabbit 2\n");
+   System.out.println("WHATSNEWDOC "+(wnLoader.getResource("/whats-new-zh.zip") != null)+" "+wnDoc.getClass().getMethod("getShortName").invoke(wnDoc));
+   var tsdkAction = am.getAction("DeveloperServices.TargetSDKVersionUpgradeAssistant");
+   System.out.println("TARGETSDK "+(tsdkAction == null ? "NULL" : tsdkAction.getTemplatePresentation().getText()));
    if(Boolean.getBoolean("probe.ui"))UiTest.check();
    System.out.println("PROBE DONE");
   } catch(Throwable t){t.printStackTrace();}finally{System.out.flush();System.err.flush();System.exit(0);}
