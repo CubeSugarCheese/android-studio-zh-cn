@@ -1,6 +1,6 @@
 # Android Studio 简体中文语言包（AI-262）
 
-适用于 Android Studio 2026.2.2（`AI-262`）的非官方简体中文语言包与界面适配插件。详见 [NOTICE.txt](NOTICE.txt)。
+适用于 Android Studio 2026.2.2（`AI-262`）的非官方简体中文语言包与界面适配插件。详见 [NOTICE.txt](NOTICE.txt) 与 [翻译指南](TRANSLATION_GUIDE.md)。
 
 ## 项目结构
 
@@ -17,6 +17,7 @@
 ├── translations/      # 资源包清单、自定义覆写、教程 XML 与同意书 JSON
 ├── tools/             # 构建辅助工具（Resources.java）
 ├── tests/probe/       # 测试用探针插件
+├── TRANSLATION_GUIDE.md # UI 文本类型总结与本地化翻译指南
 ├── LICENSE
 └── NOTICE.txt
 ```
